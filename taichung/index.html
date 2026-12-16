@@ -2,90 +2,303 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>타이중 항공·숙소 트래커 · 12/18~20</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>타이중 12.18–20</title>
 <style>
-body{margin:0;padding:16px;background:#fafaf8;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
-@media (prefers-color-scheme:dark){:root{--text-primary:#ececec;--text-secondary:#a8a8a8;--border:rgba(255,255,255,.14);--bg-neutral:#2a2a2a;--bg-accent:#0c447c;--text-accent:#cfe3f7;--fill-accent:#5a9be6;--text-success:#97c459;--text-danger:#f09595}body{background:#181818}}
-button,input,select{font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;border:0.5px solid var(--border,rgba(0,0,0,.2));background:transparent;color:var(--text-primary,#1a1a1a)}
-button{cursor:pointer}button:hover{background:var(--bg-neutral,#f2f2f0)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tt{--tp:var(--text-primary,#1a1a1a);--ts:var(--text-secondary,#666);--bd:var(--border,rgba(0,0,0,.1));--bg:var(--bg-neutral,#f2f2f0);--ac:var(--fill-accent,#2b6cd4);color:var(--tp);max-width:960px;margin:0 auto}
-.tt nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;padding:10px 0;border-bottom:0.5px solid var(--bd)}
-.tt nav a{color:var(--ts);text-decoration:none}
-.tt h3{font-size:16px;font-weight:500;margin:1.75rem 0 10px}
-.tt .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.tt .c{border:0.5px solid var(--bd);border-radius:12px;padding:14px}
-.tt .s{font-size:12px;color:var(--ts)}
-.tt .ax{position:relative;height:150px;border-top:0.5px solid var(--bd);margin-top:6px}
-.tt .pin{position:absolute;font-size:11px;white-space:nowrap;padding:2px 6px;border-radius:6px;background:var(--bg);transform:translateX(-50%)}
-.tt .pin.d{background:var(--bg-accent,#e6f1fb);color:var(--text-accent,#0c447c)}
-.tt .row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:0.5px solid var(--bd);border-radius:8px;margin-bottom:6px;font-size:14px;cursor:pointer}
-.tt .row.on{border:2px solid var(--ac);padding:8px 9px}
+:root{color-scheme:light dark;--bg-grouped:#f2f2f7;--bg-cell:#fff;--bg-elevated:#f2f2f7;--label:#000;--label-2:rgba(60,60,67,.73);--label-3:rgba(60,60,67,.3);--separator:rgba(60,60,67,.29);--fill:rgba(120,120,128,.2);--fill-2:rgba(120,120,128,.12);--segment-selected:#fff;--segment-track:rgba(118,118,128,.12);--accent:#007aff;--accent-fill:#0071ec;--accent-text:#0062ce;--red-text:#d70015;--green-text:#248a3d;--glass-bg:rgba(255,255,255,.6);--glass-border:rgba(255,255,255,.6);--glass-hl:rgba(255,255,255,.7);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Segoe UI","Malgun Gothic",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg-grouped:#000;--bg-cell:#1c1c1e;--bg-elevated:#1c1c1e;--label:#fff;--label-2:rgba(235,235,245,.6);--label-3:rgba(235,235,245,.3);--separator:rgba(84,84,88,.6);--fill:rgba(120,120,128,.36);--fill-2:rgba(120,120,128,.24);--segment-selected:#636366;--segment-track:rgba(118,118,128,.24);--accent:#0a84ff;--accent-fill:#0974df;--accent-text:#3f9eff;--red-text:#ff6961;--green-text:#30d158;--glass-bg:rgba(30,30,32,.6);--glass-border:rgba(255,255,255,.12);--glass-hl:rgba(255,255,255,.12)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.35;color:var(--label);background:var(--bg-grouped);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.glass{background:var(--glass-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hl),0 1px 2px rgba(0,0,0,.06)}
+.app{min-height:100dvh;padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top));border-width:0 0 .5px}
+.pill{font-size:.8125rem;font-variant-numeric:tabular-nums;padding:6px 12px;border-radius:999px;background:var(--fill-2);color:var(--label-2);white-space:nowrap}
+.screen{padding:0 clamp(16px,4vw,20px);max-width:760px;margin:0 auto}
+.lt{font-size:2.125rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:16px 0 2px}
+.sub{font-size:.9375rem;color:var(--label-2);margin:0 0 16px}
+.hdr{font-size:.8125rem;color:var(--label-2);margin:24px 16px 8px}
+.foot{font-size:.8125rem;color:var(--label-2);margin:8px 16px 0;line-height:1.45}
+.seg{display:flex;padding:2px;border-radius:9px;background:var(--segment-track);gap:2px;margin-bottom:16px}
+.seg button{position:relative;flex:1;min-height:32px;border:0;border-radius:7px;background:none;font-size:.9375rem;font-weight:500;cursor:pointer}
+.seg button::before{content:"";position:absolute;inset:-7px -2px}
+.seg button[aria-pressed="true"]{background:var(--segment-selected);box-shadow:0 1px 2px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.06)}
+.pass{background:var(--bg-cell);border-radius:22px;overflow:hidden}
+.leg{padding:18px 20px}
+.leg-k{font-size:.8125rem;color:var(--label-2);margin-bottom:8px}
+.route{display:flex;align-items:center;gap:12px}
+.code{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.tm{font-size:.9375rem;color:var(--label-2);font-variant-numeric:tabular-nums}
+.fly{flex:1;display:flex;align-items:center;gap:6px;color:var(--label-3)}
+.fly span{flex:1;border-top:1.5px dashed var(--separator)}
+.tag{display:inline-block;margin-top:10px;font-size:.75rem;padding:3px 8px;border-radius:6px;background:var(--fill-2);color:var(--label-2)}
+.perf{position:relative;border-top:1.5px dashed var(--separator);margin:0 20px}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg-grouped)}
+.perf::before{left:-31px}.perf::after{right:-31px}
+.total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;flex-wrap:wrap}
+.big{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border:0;border-radius:50%;background:var(--fill-2);color:var(--accent-text);font-size:1.25rem;cursor:pointer}
+.step output{min-width:48px;text-align:center;font-size:.9375rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:14px;font-size:.9375rem;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .15s ease-out,opacity .15s ease-out}
+.btn:active{transform:scale(.97);opacity:.85}
+.btn-p{background:var(--accent-fill);color:#fff;width:100%;min-height:50px;font-size:1.0625rem}
+.btn-t{background:var(--fill-2);color:var(--accent-text)}
+.btn svg{width:18px;height:18px}
+.list{background:var(--bg-cell);border-radius:22px;overflow:hidden}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;padding:12px 16px;border:0;background:none;text-align:left;text-decoration:none;color:var(--label)}
+button.row,a.row{cursor:pointer}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--separator)}
+.rt{font-size:.8125rem;color:var(--label-2);margin-top:2px}
+.rr{display:flex;align-items:center;gap:10px;flex-shrink:0;font-size:.9375rem;color:var(--label-2);font-variant-numeric:tabular-nums}
+.ck{width:22px;height:22px;color:var(--accent-text);flex-shrink:0}
+.strip{background:var(--bg-cell);border-radius:22px;padding:16px 20px 12px;margin-bottom:8px}
+.track{position:relative;height:28px;margin:4px 0}
+.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--fill)}
+.dot{position:absolute;top:7px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:var(--label-2);border:2px solid var(--bg-cell)}
+.dot.v{background:var(--bg-cell);border:2.5px solid var(--label-2)}
+.dot.on{width:18px;height:18px;top:5px;background:var(--accent);border-color:var(--bg-cell)}
+.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--label-2)}
+.legend{display:flex;gap:16px;font-size:.75rem;color:var(--label-2);margin-top:8px}
+.hc{background:var(--bg-cell);border-radius:22px;padding:18px;margin-bottom:12px}
+.hc.on{box-shadow:0 0 0 2px var(--accent-fill)}
+.hc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hc h3{font-size:1.125rem;font-weight:600;margin:0}
+.score{text-align:right;flex-shrink:0}
+.score b{display:block;font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip{font-size:.75rem;padding:4px 8px;border-radius:8px;background:var(--fill-2);color:var(--label-2)}
+.chip b{color:var(--label);font-weight:600}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.875rem}
+.pc ul{margin:4px 0 0;padding-left:18px}
+.pc li{margin:2px 0}
+.pc .k{font-size:.75rem;color:var(--label-2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.map{width:100%;height:min(52vh,380px);border:0;border-radius:22px;background:var(--bg-cell);display:block}
+.day{font-size:.75rem;font-weight:600;color:var(--accent-text);background:var(--fill-2);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.field{width:100%;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--fill-2);font-size:1.0625rem}
+.field::placeholder{color:var(--label-2)}
+.form{display:grid;gap:8px}
+.err{font-size:.8125rem;color:var(--red-text);min-height:18px;margin:6px 4px 0}
+.low{color:var(--green-text);font-weight:600}
+.mono{font-family:var(--mono)}
+.tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:4px;border-radius:28px;width:min(92vw,380px)}
+.tab{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:24px;background:none;color:var(--label-2);font-size:.6875rem;font-weight:500;cursor:pointer}
+.tab svg,.side svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--accent-text);background:var(--fill-2)}
+.side{display:none}
+@media (max-width:420px){.pc{grid-template-columns:1fr}}
+@media (min-width:900px){.tabbar{display:none}.split{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{display:flex;flex-direction:column;gap:4px;padding:16px;position:sticky;top:0;height:100vh;border-right:.5px solid var(--separator);background:var(--bg-elevated)}.side h2{font-size:.8125rem;color:var(--label-2);font-weight:400;margin:8px 12px 12px}.si{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer;font-size:1rem}.si[aria-current="page"]{background:var(--fill-2);color:var(--accent-text);font-weight:600}.app{padding-bottom:48px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--bg-elevated);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--label-2:rgba(60,60,67,.85);--separator:rgba(60,60,67,.7)}}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--label-2:rgba(235,235,245,.85);--separator:rgba(235,235,245,.5)}}
 </style>
 </head>
 <body>
-<h2 class="sr-only">타이중 12월 18일부터 20일 여행 항공편과 숙소 가격 트래킹 사이트</h2>
-<div class="tt">
-<header style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
-<div><div class="s">서울 ⇄ 타이중 · 12/18(금) ~ 12/20(일)</div><div style="font-size:22px;font-weight:500">타이중 항공·숙소 트래커</div><div class="s">마지막 조사 12/16 09:05 KST · 캐시 참고가 기준</div></div>
-<div style="text-align:right"><div class="s">결정 마감(오늘 자정)까지</div><div id="cd" style="font-size:22px;font-weight:500">--:--</div></div>
-</header>
-<nav><a href="#pick">추천</a><a href="#tl">타임라인</a><a href="#calc">조합 계산</a><a href="#cp">쿠폰</a><a href="#lg">가격 기록</a><a href="#go">바로가기</a></nav>
-<h3 id="pick">추천 조합</h3>
-<div class="g">
-<div class="c" style="border:2px solid var(--ac)"><div class="s">A · 시간 최대 (추천)</div><div style="font-weight:500;margin:4px 0">진에어 07:50 출발 + 18:30 귀국</div><div class="s">왕복 약 24.8만~26.6만원 신호</div><button style="margin-top:8px" onclick="P('LJ185','LJ188','retro')">이 조합 계산</button></div>
-<div class="c"><div class="s">B · 가성비</div><div style="font-weight:500;margin:4px 0">트리니티 14:25 + 16:55 귀국</div><div class="s">편도 15.6만원 특가 이력</div><button style="margin-top:8px" onclick="P('TW669','TW670','dadun')">이 조합 계산</button></div>
-<div class="c"><div class="s">C · 수하물 포함 대형사</div><div style="font-weight:500;margin:4px 0">대한항공 14:15 + 17:50 귀국</div><div class="s">막판 왕복 37.6만~50.8만원</div><button style="margin-top:8px" onclick="P('KE2031','KE2032','hie')">이 조합 계산</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 20.5l1.6-6.3-4.9-.9-1.9 1.9H3.4l.9-3.2-.9-3.2h1.4l1.9 1.9 4.9-.9L10 3.5h1.7l3.9 6.2h4a2.3 2.3 0 010 4.6h-4l-3.9 6.2z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3.5 12.5h17"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-2.5A3.5 3.5 0 0017.5 9H11v6"/><circle cx="7" cy="11.5" r="1.8"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4.5l-5 2v13l5-2 6 2 5-2v-13l-5 2-6-2zM9 4.5v13M15 6.5v13"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+</svg>
+<div class="split">
+<aside class="side" aria-label="섹션">
+<h2>타이중 12.18–20</h2>
+<button class="si" data-tab="fly"><svg><use href="#i-plane"/></svg>항공</button>
+<button class="si" data-tab="pkg"><svg><use href="#i-bag"/></svg>패키지</button>
+<button class="si" data-tab="stay"><svg><use href="#i-bed"/></svg>숙소</button>
+<button class="si" data-tab="map"><svg><use href="#i-map"/></svg>지도</button>
+</aside>
+<div class="app">
+<header class="toolbar glass"><strong style="font-size:1.0625rem">타이중 12.18–20</strong><span class="pill" id="cd" role="timer">자정까지 --</span></header>
+<main class="screen">
+
+<section id="s-fly">
+<h1 class="lt">항공</h1>
+<p class="sub" id="fly-sub"></p>
+<div class="seg" role="group" aria-label="방향"><button data-dir="o">가는 편</button><button data-dir="r">오는 편</button></div>
+<div class="strip" aria-hidden="true">
+<div class="leg-k" id="strip-k" style="margin:0"></div>
+<div class="track" id="track"></div>
+<div class="ends"><span id="e1"></span><span id="e2"></span></div>
+<div class="legend"><span>● 타이중 직항</span><span>○ 타이베이 경유</span></div>
 </div>
-<h3 id="tl">출발·도착 타임라인</h3>
-<div class="s">가는 편 출발 시각 (12/17 19:00 → 12/18 15:00, KST)</div>
-<div class="ax" id="ax1"></div>
-<div class="s">오는 편 인천·김포 도착 시각 (12/20 12:00 → 12/21 03:00, KST)</div>
-<div class="ax" id="ax2"></div>
-<div class="s">파란색 = 타이중 직항, 회색 = 타이베이 경유(고속철 이동 포함)</div>
-<h3 id="calc">조합 계산</h3>
-<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><label class="s">인원 <select id="px" onchange="C()"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><div><span class="s">예상 총액 </span><span id="tot" style="font-size:22px;font-weight:500">-</span></div></div>
-<div class="s" style="margin:6px 0">가는 편</div><div id="o"></div>
-<div class="s" style="margin:12px 0 6px">오는 편</div><div id="r"></div>
-<div class="s" style="margin:12px 0 6px">숙소 · 2박 · 2인 1실</div><div id="h"></div>
-<h3 id="cp">쿠폰</h3>
-<div class="g" id="cps"></div>
-<h3 id="lg">가격 기록</h3>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="ls"><option>네이버 항공</option><option>스카이스캐너</option><option>트립닷컴</option><option>아고다</option><option>카약</option><option>항공사 직판</option></select><input id="li" placeholder="LJ185+LJ188 왕복" style="flex:1;min-width:140px"><input id="lp" placeholder="268000" inputmode="numeric" style="width:110px"><button onclick="A()">기록</button></div>
-<div id="le" style="font-size:13px;color:var(--text-danger,#a32d2d);min-height:18px"></div>
-<div id="log" style="font-size:13px"></div>
-<h3 id="go">실시간 검색 바로가기</h3>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<a href="https://flight.naver.com/flights/international/SEL-RMQ-20261218/RMQ-SEL-20261220?adult=1&fareType=Y" target="_blank"><button>네이버 항공</button></a>
-<a href="https://www.skyscanner.co.kr/transport/flights/sela/rmq/261218/261220/" target="_blank"><button>스카이스캐너</button></a>
-<a href="https://www.kayak.co.kr/flights/SEL-RMQ/2026-12-18/2026-12-20" target="_blank"><button>카약</button></a>
-<a href="https://kr.trip.com/flights/seoul-to-taichung/airfares-sel-rmq/?ddate=2026-12-18&rdate=2026-12-20&flighttype=rt" target="_blank"><button>트립닷컴</button></a>
-<a href="https://www.agoda.com/ko-kr/city/taichung-tw.html?checkIn=2026-12-18&los=2&rooms=1&adults=2" target="_blank"><button>아고다 타이중</button></a>
+<div class="hdr" id="fly-hdr"></div>
+<div class="list" id="fly-list"></div>
+<p class="foot">경유 편은 타오위안·쑹산 공항과 타이중 사이를 고속철로 이동합니다. 가격은 1인 편도 캐시 참고가입니다.</p>
+<div class="hdr">실시간 항공권 검색 · 12월 18일 – 20일</div>
+<div class="list" id="go-fly"></div>
+</section>
+
+<section id="s-pkg" hidden>
+<h1 class="lt">패키지</h1>
+<p class="sub">항공 왕복 + 숙소 2박 · 12월 18일 금 – 20일 일</p>
+<div class="seg" role="group" aria-label="추천 조합"><button data-p="A">시간 최대</button><button data-p="B">가성비</button><button data-p="C">대형사</button></div>
+<article class="pass" aria-label="선택한 여정">
+<div id="p-out"></div>
+<div class="perf"></div>
+<div id="p-ret"></div>
+<div class="perf"></div>
+<div class="leg"><div class="leg-k">숙소 · 2박</div><div class="route" style="justify-content:space-between"><div><div style="font-weight:600" id="p-htl"></div><div class="rt" id="p-htl2"></div></div><div class="score"><b id="p-sc"></b><span class="rt" id="p-src"></span></div></div></div>
+<div class="perf"></div>
+<div class="total">
+<div><div class="leg-k" style="margin:0">예상 총액</div><div class="big" id="tot">-</div></div>
+<div class="step"><button id="minus" aria-label="인원 줄이기">−</button><output id="pax" aria-live="polite">2명</output><button id="plus" aria-label="인원 늘리기">+</button></div>
 </div>
-<p class="s" style="margin:2rem 0 1rem">가격은 카약·스카이스캐너·호텔스컴바인 등의 캐시 참고가이며 실제 좌석가와 다를 수 있습니다. 쿠폰은 전용 링크 접속 등 조건이 붙을 수 있습니다.</p>
+</article>
+<p class="foot">항공과 숙소를 따로 산 합계입니다. 트립닷컴·아고다에서 항공+숙소를 한 번에 결제하면 묶음 할인이 붙기도 하니 아래에서 비교해 보세요. 2명당 객실 1개로 계산했습니다.</p>
+<div class="hdr">묶음 가격 비교</div>
+<div class="list" id="go-pkg"></div>
+<div class="hdr">가격 기록</div>
+<div class="form">
+<label class="vh" for="ls">출처</label>
+<select class="field" id="ls"><option>네이버 항공</option><option>스카이스캐너</option><option>트립닷컴</option><option>아고다</option><option>카약</option><option>항공사 직판</option></select>
+<label class="vh" for="li">항목</label><input class="field" id="li" placeholder="예: 진에어 왕복 + 홀리데이 인 2박">
+<label class="vh" for="lp">가격(원)</label><input class="field" id="lp" placeholder="가격(원)" inputmode="numeric">
 </div>
+<div class="err" id="le" aria-live="polite"></div>
+<button class="btn btn-t" id="add" style="width:100%">기록 추가</button>
+<div class="hdr" id="log-hdr" hidden>기록한 가격</div>
+<div class="list" id="log-list"></div>
+</section>
+
+<section id="s-stay" hidden>
+<h1 class="lt">숙소</h1>
+<p class="sub">12월 18일 체크인 · 2박 · 1박 참고가</p>
+<div class="seg" role="group" aria-label="정렬"><button data-sort="rec">추천순</button><button data-sort="price">가격순</button><button data-sort="score">평점순</button></div>
+<div id="htl-list"></div>
+<p class="foot">평점은 각 사이트의 공개 점수(10점 만점)이며 출처를 함께 표시했습니다. 사진과 최신 후기는 아고다·구글맵 버튼으로 확인하세요.</p>
+<div class="hdr">쿠폰</div>
+<div class="list" id="cp-list"></div>
+<p class="foot">일부 코드는 제휴 페이지의 전용 링크로 접속해야 적용됩니다.</p>
+</section>
+
+<section id="s-map" hidden>
+<h1 class="lt">지도</h1>
+<p class="sub" id="map-sub">장소를 누르면 지도가 바뀝니다.</p>
+<div class="seg" role="group" aria-label="지도 보기"><button data-mv="spot">갈 만한 곳</button><button data-mv="stay">숙소</button></div>
+<iframe class="map" id="map" title="타이중 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="acts" style="margin:10px 0 0"><a class="btn btn-t" id="map-open" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg>구글맵에서 열기</a></div>
+<div class="hdr" id="map-hdr"></div>
+<div class="list" id="map-list"></div>
+<p class="foot" id="map-foot"></p>
+</section>
+
+</main>
+</div>
+</div>
+<nav class="tabbar glass" aria-label="섹션">
+<button class="tab" data-tab="fly"><svg><use href="#i-plane"/></svg>항공</button>
+<button class="tab" data-tab="pkg"><svg><use href="#i-bag"/></svg>패키지</button>
+<button class="tab" data-tab="stay"><svg><use href="#i-bed"/></svg>숙소</button>
+<button class="tab" data-tab="map"><svg><use href="#i-map"/></svg>지도</button>
+</nav>
 <script>
-const O=[{id:'LJ185',a:'진에어',t:'12/18 07:50 인천 → 10:00 타이중',d:1,p:12.83,lo:130000,hi:220000},{id:'KE2031',a:'대한항공',t:'12/18 14:15 인천 → 16:25 타이중',d:1,p:19.25,lo:190000,hi:280000},{id:'TW669',a:'트리니티',t:'12/18 14:25 인천 → 16:40 타이중',d:1,p:19.42,lo:150000,hi:200000},{id:'BR',a:'에바·중화',t:'12/17 19:45~20:15 인천 → 타오위안',d:0,p:1,lo:130000,hi:265000},{id:'LATE',a:'진에어·스쿠트',t:'12/17 22:40~22:55 인천 → 타오위안 심야',d:0,p:3.75,lo:110000,hi:200000}];
-const R=[{id:'LJ186',a:'진에어',t:'12/20 11:00 타이중 → 14:40 인천',d:1,p:2.67,lo:120000,hi:200000},{id:'TSA',a:'트리니티',t:'12/20 14:00 쑹산 → 17:25 김포',d:0,p:5.42,lo:150000,hi:250000},{id:'TW670',a:'트리니티',t:'12/20 16:55 타이중 → 20:45 인천',d:1,p:8.75,lo:110000,hi:180000},{id:'KE2032',a:'대한항공',t:'12/20 17:50 타이중 → 21:35 인천',d:1,p:9.58,lo:190000,hi:280000},{id:'LJ188',a:'진에어',t:'12/20 18:30 타이중 → 22:15 인천',d:1,p:10.25,lo:120000,hi:200000},{id:'TPE',a:'대한·중화·아시아나',t:'12/20 19:25 타오위안 → 22:55 인천',d:0,p:10.92,lo:140000,hi:260000},{id:'IT',a:'타이거에어',t:'12/20 20:00 타오위안 → 23:30 인천',d:0,p:11.5,lo:110000,hi:200000}];
-const H=[{id:'retro',a:'레트로 타이중',t:'12/18 캐시가 1박 약 4.2만원',lo:42000,hi:55000},{id:'dadun',a:'체크인 셀렉트 다둔',t:'1박 평균 약 5.8만원',lo:54000,hi:65000},{id:'hie',a:'홀리데이 인 익스프레스 타이중역',t:'1박 평균 약 8.4만원',lo:75000,hi:95000},{id:'olah',a:'올라 포쉬텔 타이중역',t:'1박 평균 약 8.6만원',lo:60000,hi:110000},{id:'windsor',a:'윈저 호텔 타이중',t:'1박 평균 약 15만원',lo:140000,hi:160000}];
-const CP=[['아고다 해외숙소 12%','LP12AGD2','최대 30달러 · 전용 링크 접속 시'],['아고다 전 지역 5%','AGDLK2026','숙소'],['트립닷컴 호텔 5%','TRIPH5','최대 1.5만원'],['트립닷컴 항공 3%','BMF3','최대 1.2만원 · 운임만']];
-let S={o:'LJ185',r:'LJ188',h:'retro'},L=[];
-const w=n=>Math.round(n/1000).toLocaleString()+'천';
-function ax(el,list,span){const b=document.getElementById(el);b.innerHTML='';list.forEach((x,i)=>{const e=document.createElement('div');e.className='pin'+(x.d?' d':'');e.style.left=Math.min(94,Math.max(6,x.p/span*100))+'%';e.style.top=(8+(i%5)*27)+'px';e.textContent=x.a+' '+x.t.split(' ')[1];b.append(e)})}
-function L1(list,el,k,n){document.getElementById(el).innerHTML=list.map(x=>`<div class="row ${S[k]===x.id?'on':''}" onclick="S.${k}='${x.id}';D()"><span>${S[k]===x.id?'●':'○'}</span><div>${x.a}<div class="s">${x.t}</div></div><div class="s">${n?'1박 ':''}${w(x.lo)}~${w(x.hi)}</div></div>`).join('')}
-function C(){const p=+document.getElementById('px').value,o=O.find(x=>x.id===S.o),r=R.find(x=>x.id===S.r),h=H.find(x=>x.id===S.h),rm=Math.ceil(p/2);document.getElementById('tot').textContent=Math.round(((o.lo+r.lo)*p+h.lo*2*rm)/10000)+'~'+Math.round(((o.hi+r.hi)*p+h.hi*2*rm)/10000)+'만원'}
-function D(){L1(O,'o','o');L1(R,'r','r');L1(H,'h','h',1);C()}
-function P(a,b,c){S={o:a,r:b,h:c};D();document.getElementById('calc').scrollIntoView({behavior:'smooth'})}
-function SV(){try{localStorage.setItem('tcLog',JSON.stringify(L))}catch(e){}}
-function RL(){const box=document.getElementById('log');box.innerHTML='';if(!L.length)return;const m=Math.min(...L.map(x=>x.p));L.forEach(x=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:10px;padding:6px 0;border-bottom:0.5px solid var(--border,rgba(0,0,0,.1))';const a=document.createElement('span');a.className='s';a.textContent=x.t+' · '+x.s;const b=document.createElement('span');b.style.flex='1';b.textContent=x.i;const c=document.createElement('span');c.textContent=x.p.toLocaleString()+'원'+(x.p===m?' · 최저':'');if(x.p===m)c.style.color='var(--text-success,#3b6d11)';r.append(a,b,c);box.append(r)})}
-function A(){const i=document.getElementById('li').value.trim(),p=document.getElementById('lp').value.replace(/[^0-9]/g,''),e=document.getElementById('le');if(!i||!p){e.textContent='항목과 가격을 입력하세요';return}e.textContent='';const d=new Date();L.unshift({s:document.getElementById('ls').value,i:i,p:+p,t:(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')});SV();RL()}
-['li','lp'].forEach(i=>document.getElementById(i).addEventListener('input',()=>document.getElementById('le').textContent=''));
-document.getElementById('cps').innerHTML=CP.map((c,i)=>`<div class="c"><div class="s">${c[0]}</div><div style="font-family:monospace;font-size:16px;margin:4px 0">${c[1]}</div><div class="s">${c[2]}</div><button style="margin-top:8px" onclick="CPY(${i},this)">복사</button></div>`).join('');
-function CPY(i,b){try{navigator.clipboard.writeText(CP[i][1]).then(()=>{b.textContent='복사됨'},()=>{b.textContent=CP[i][1]})}catch(e){b.textContent=CP[i][1]}}
-function T(){const ms=Date.UTC(2026,11,16,15,0,0)-Date.now(),el=document.getElementById('cd');if(ms<=0){el.textContent='마감';return}const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);el.textContent=h+'시간 '+String(m).padStart(2,'0')+'분'}
-try{L=JSON.parse(localStorage.getItem('tcLog')||'[]')}catch(e){L=[]}
-ax('ax1',O,20);ax('ax2',R,15);D();RL();T();setInterval(T,30000);
+const O=[
+{id:'LJ185',a:'진에어',dep:'ICN',dt:'07:50',arr:'RMQ',at:'10:00',day:'12월 18일 금',k:'직항',d:1,p:12.83,lo:130000,hi:220000},
+{id:'KE2031',a:'대한항공',dep:'ICN',dt:'14:15',arr:'RMQ',at:'16:25',day:'12월 18일 금',k:'직항 · 수하물 포함',d:1,p:19.25,lo:190000,hi:280000},
+{id:'TW669',a:'트리니티항공',dep:'ICN',dt:'14:25',arr:'RMQ',at:'16:40',day:'12월 18일 금',k:'직항',d:1,p:19.42,lo:150000,hi:200000},
+{id:'TPE1',a:'에바·중화항공',dep:'ICN',dt:'19:45',arr:'TPE',at:'21:40',day:'12월 17일 목',k:'타이베이 경유 · 고속철',d:0,p:0.75,lo:130000,hi:265000},
+{id:'TPE2',a:'진에어·스쿠트',dep:'ICN',dt:'22:40',arr:'TPE',at:'00:10',day:'12월 17일 목',k:'타이베이 심야 · 공항 1박',d:0,p:3.67,lo:110000,hi:200000}];
+const R=[
+{id:'LJ186',a:'진에어',dep:'RMQ',dt:'11:00',arr:'ICN',at:'14:40',day:'12월 20일 일',k:'직항',d:1,p:2.67,lo:120000,hi:200000},
+{id:'TSA',a:'트리니티항공',dep:'TSA',dt:'14:00',arr:'GMP',at:'17:25',day:'12월 20일 일',k:'쑹산 출발 · 김포 도착',d:0,p:5.42,lo:150000,hi:250000},
+{id:'TW670',a:'트리니티항공',dep:'RMQ',dt:'16:55',arr:'ICN',at:'20:45',day:'12월 20일 일',k:'직항',d:1,p:8.75,lo:110000,hi:180000},
+{id:'KE2032',a:'대한항공',dep:'RMQ',dt:'17:50',arr:'ICN',at:'21:35',day:'12월 20일 일',k:'직항 · 수하물 포함',d:1,p:9.58,lo:190000,hi:280000},
+{id:'LJ188',a:'진에어',dep:'RMQ',dt:'18:30',arr:'ICN',at:'22:15',day:'12월 20일 일',k:'직항',d:1,p:10.25,lo:120000,hi:200000},
+{id:'TPE3',a:'대한·중화·아시아나',dep:'TPE',dt:'19:25',arr:'ICN',at:'22:55',day:'12월 20일 일',k:'타오위안 출발',d:0,p:10.92,lo:140000,hi:260000},
+{id:'IT',a:'타이거에어',dep:'TPE',dt:'20:00',arr:'ICN',at:'23:30',day:'12월 20일 일',k:'타오위안 출발',d:0,p:11.5,lo:110000,hi:200000}];
+const AG=q=>'https://www.agoda.com/ko-kr/search?textToSearch='+encodeURIComponent(q)+'&checkIn=2026-12-18&los=2&rooms=1&adults=2';
+const GM=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const H=[
+{id:'hie',rec:1,a:'홀리데이 인 익스프레스 타이중 파크',en:'Holiday Inn Express Taichung Park',area:'중구 · 타이중역 도보 9분 · 4성급',lo:75000,hi:95000,sc:8.6,src:'Hotels.com',chips:[['아고다 위치','8.6'],['Trip.com','8.9 · 394건'],['HotelsCombined','8.5 · 2,194건']],good:['조식 호평','역·버스터미널 가까움','아래층 쇼핑몰 연결'],bad:['편의용품은 기본 수준','객실 조명이 밝다는 평'],ag:'https://www.agoda.com/ko-kr/holiday-inn-express-taichung-park/hotel/taichung-tw.html'},
+{id:'olah',rec:2,a:'올라 포쉬텔 타이중역',en:'OLAH Poshtel Taichung Station',area:'중구 · 궁원안과 도보 1분 · 3.5성급',lo:60000,hi:110000,sc:8.8,src:'KAYAK · 1,832건',chips:[['Trip.com','8.9 · 303건'],['Expedia','9.0']],good:['무료 셀프 조식','친절한 직원','역세권 맛집 밀집'],bad:['주차 불가','체크인 22시까지']},
+{id:'retro',rec:3,a:'레트로 타이중',en:'Retro Taichung',area:'서구 · 草悟道 도보 10분 · 3성급',lo:42000,hi:55000,sc:8.8,src:'Hotels.com',chips:[['청결도','9.0'],['Travelocity','9.8 · 7건']],good:['가격 대비 넓은 객실','깨끗하다는 평가'],bad:['후기 수가 적음','주차·엘리베이터 없음 안내']},
+{id:'dadun',rec:4,a:'체크인 셀렉트 다둔',en:'CHECK inn Select Taichung Dadun',area:'서둔구 · 펑지아 야시장 차로 5분 · 3성급',lo:54000,hi:65000,sc:8.6,src:'Hotels.com',chips:[['Trip.com','8.3 · 141건'],['KAYAK','8.0 · 546건']],good:['넓은 객실','무료 주차'],bad:['편의시설 점수 낮음(7.8)','엘리베이터 없음 안내']},
+{id:'windsor',rec:5,a:'윈저 호텔 타이중',en:'Windsor Hotel Taichung',area:'서둔구 · 타이완대로 · 5성급',lo:140000,hi:160000,sc:9.1,src:'KAYAK · 1,470건',chips:[['Booking.com','9.1'],['Trip.com','9.4 · 263건']],good:['실내 수영장·사우나','조식·서비스 호평'],bad:['가격대 높음','역에서 멀어 택시 이동'],ag:'https://www.agoda.com/windsor-hotel/hotel/taichung-tw.html'}];
+const SP=[
+{n:'궁원안과',q:'Miyahara Taichung',d:'18일',t:'옛 안과 건물을 개조한 디저트·기념품 가게. 타이중역에서 걸어서 갑니다.'},
+{n:'이중가 야시장',q:'Yizhong Street Taichung',d:'18일',t:'첫날 저녁. 시내 중심이라 숙소로 돌아가기 쉽습니다.'},
+{n:'국립 타이완 미술관',q:'National Taiwan Museum of Fine Arts',d:'19일',t:'넓은 실내외 전시와 산책로.'},
+{n:'심계신촌',q:'Shen Ji New Village Taichung',d:'19일',t:'옛 관사 마을의 소품숍. 주말에는 장터가 열리는 편이라 토요일에 맞춰 가세요.'},
+{n:'草悟道 · 친메이 성품',q:'Calligraphy Greenway Taichung',d:'19일',t:'녹지 산책로와 서점·쇼핑몰.'},
+{n:'국가가극원',q:'National Taichung Theater',d:'19일',t:'곡선 건축과 옥상 정원.'},
+{n:'펑지아 야시장',q:'Fengjia Night Market',d:'19일',t:'타이중 대표 야시장. 저녁에 가세요.'},
+{n:'타이중 제2시장',q:'Taichung Second Market',d:'20일',t:'노포가 모인 시장. 귀국일 아침 식사로 좋습니다.'},
+{n:'고미습지',q:'Gaomei Wetlands',d:'선택',t:'일몰 명소. 시내에서 멀어 돌아오는 버스 시간을 먼저 확인하세요.'},
+{n:'무지개마을',q:'Rainbow Village Taichung',d:'선택',t:'벽화 마을. 방문 전 운영 여부를 확인하세요.'},
+{n:'동해대학 루스 교회',q:'Luce Memorial Chapel',d:'선택',t:'곡면 지붕의 교회 건축.'},
+{n:'일월담',q:'Sun Moon Lake',d:'당일치기',t:'타이중에서 버스로 가는 호수. 하루를 통째로 씁니다.'}];
+const CP=[['아고다 해외 숙소 12%','LP12AGD2','최대 30달러 · 전용 링크'],['아고다 전 지역 숙소 5%','AGDLK2026','숙소'],['트립닷컴 호텔 5%','TRIPH5','최대 1만 5천원'],['트립닷컴 항공 3%','BMF3','최대 1만 2천원 · 운임만']];
+const GOF=[['네이버 항공','https://flight.naver.com/flights/international/SEL-RMQ-20261218/RMQ-SEL-20261220?adult=1&fareType=Y'],['스카이스캐너','https://www.skyscanner.co.kr/transport/flights/sela/rmq/261218/261220/'],['카약','https://www.kayak.co.kr/flights/SEL-RMQ/2026-12-18/2026-12-20'],['트립닷컴','https://kr.trip.com/flights/seoul-to-taichung/airfares-sel-rmq/?ddate=2026-12-18&rdate=2026-12-20&flighttype=rt']];
+const GOP=[['트립닷컴 항공+호텔','https://kr.trip.com/'],['아고다 항공+숙소','https://www.agoda.com/ko-kr/'],['네이버 항공','https://flight.naver.com/flights/international/SEL-RMQ-20261218/RMQ-SEL-20261220?adult=1&fareType=Y']];
+const PRE={A:['LJ185','LJ188','olah'],B:['TW669','TW670','retro'],C:['KE2031','KE2032','hie']};
+const $=id=>document.getElementById(id);
+const man=n=>{const v=Math.round(n/1000)/10;return v%1?v.toFixed(1):String(v)};
+let st={o:'LJ185',r:'LJ188',h:'olah',pax:2,dir:'o',tab:'pkg',sort:'rec',mv:'spot',mi:0},logs=[];
+try{Object.assign(st,JSON.parse(localStorage.getItem('tcState2')||'{}'));logs=JSON.parse(localStorage.getItem('tcLog')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('tcState2',JSON.stringify(st));localStorage.setItem('tcLog',JSON.stringify(logs))}catch(e){}};
+const ck='<svg class="ck" aria-hidden="true"><use href="#i-check"/></svg>',sp='<span style="width:22px"></span>',out='<svg class="ck" style="color:var(--label-3)" aria-hidden="true"><use href="#i-out"/></svg>';
+const links=(el,L)=>{$(el).innerHTML=L.map(g=>`<a class="row" href="${g[1]}" target="_blank" rel="noopener"><span>${g[0]}</span>${out}<span class="vh">새 창에서 열기</span></a>`).join('')};
+function leg(x,label){return `<div class="leg"><div class="leg-k">${label} · ${x.a} · ${x.day}</div><div class="route"><div><div class="code">${x.dep}</div><div class="tm">${x.dt}</div></div><div class="fly" aria-hidden="true"><span></span><svg width="18" height="18"><use href="#i-plane"/></svg><span></span></div><div style="text-align:right"><div class="code">${x.arr}</div><div class="tm">${x.at}</div></div></div><span class="tag">${x.k}</span></div>`}
+function pkg(){const o=O.find(x=>x.id===st.o),r=R.find(x=>x.id===st.r),h=H.find(x=>x.id===st.h),rm=Math.ceil(st.pax/2);
+$('p-out').innerHTML=leg(o,'가는 편');$('p-ret').innerHTML=leg(r,'오는 편');$('p-htl').textContent=h.a;$('p-htl2').textContent='1박 '+man(h.lo)+'–'+man(h.hi)+'만원 · 객실 '+rm+'개';$('p-sc').textContent=h.sc.toFixed(1);$('p-src').textContent=h.src;
+$('tot').textContent=man((o.lo+r.lo)*st.pax+h.lo*2*rm)+'–'+man((o.hi+r.hi)*st.pax+h.hi*2*rm)+'만원';$('pax').textContent=st.pax+'명';
+document.querySelectorAll('[data-p]').forEach(b=>{const p=PRE[b.dataset.p];b.setAttribute('aria-pressed',p[0]===st.o&&p[1]===st.r&&p[2]===st.h)})}
+function fly(){const isO=st.dir==='o',L=isO?O:R,sel=isO?st.o:st.r,span=isO?20:15;
+document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===st.dir));
+$('fly-sub').textContent=isO?'12월 17일 목 19:00 – 18일 금 15:00 출발':'12월 20일 일 오후 – 21일 월 03:00 도착';
+$('strip-k').textContent=isO?'출발 시각 (한국 시간)':'인천·김포 도착 시각 (한국 시간)';$('e1').textContent=isO?'17일 19:00':'20일 12:00';$('e2').textContent=isO?'18일 15:00':'21일 03:00';
+$('track').innerHTML=L.map(x=>`<span class="dot ${x.d?'':'v'} ${x.id===sel?'on':''}" style="left:${Math.max(2,Math.min(98,x.p/span*100))}%"></span>`).join('');
+$('fly-hdr').textContent=(isO?'가는 편 ':'오는 편 ')+L.length+'개 · 누르면 패키지에 담깁니다';
+$('fly-list').innerHTML=L.map(x=>`<button class="row" data-f="${x.id}" aria-pressed="${x.id===sel}"><div><div>${x.a} · ${x.dep} ${x.dt} → ${x.arr} ${x.at}</div><div class="rt">${x.day} · ${x.k}</div></div><div class="rr">${man(x.lo)}–${man(x.hi)}만${x.id===sel?ck:sp}</div></button>`).join('')}
+function stay(){document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===st.sort));
+const L=[...H].sort((a,b)=>st.sort==='price'?a.lo-b.lo:st.sort==='score'?b.sc-a.sc:a.rec-b.rec);
+$('htl-list').innerHTML=L.map(h=>`<article class="hc ${h.id===st.h?'on':''}"><div class="hc-top"><div><h3>${h.a}</h3><div class="rt">${h.en}</div><div class="rt">${h.area}</div></div><div class="score"><b>${h.sc.toFixed(1)}</b><span class="rt">${h.src}</span></div></div>
+<div class="chips">${h.chips.map(c=>`<span class="chip">${c[0]} <b>${c[1]}</b></span>`).join('')}<span class="chip">1박 <b>${man(h.lo)}–${man(h.hi)}만</b></span></div>
+<div class="pc"><div><div class="k">좋은 점</div><ul>${h.good.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="k">아쉬운 점</div><ul>${h.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+<div class="acts"><button class="btn ${h.id===st.h?'btn-p':'btn-t'}" style="width:auto;min-height:44px;font-size:.9375rem" data-h="${h.id}" aria-pressed="${h.id===st.h}">${h.id===st.h?'패키지에 담김':'패키지에 담기'}</button>
+<a class="btn btn-t" href="${h.ag||AG(h.en)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg>아고다 사진·후기</a>
+<a class="btn btn-t" href="${GM(h.en)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg>구글맵 평점</a>
+<button class="btn btn-t" data-hm="${h.id}"><svg aria-hidden="true"><use href="#i-pin"/></svg>지도</button></div></article>`).join('');
+$('cp-list').innerHTML=CP.map((c,i)=>`<div class="row"><div><div>${c[0]}</div><div class="rt"><span class="mono">${c[1]}</span> · ${c[2]}</div></div><button class="btn btn-t" data-c="${i}">코드 복사</button></div>`).join('')}
+function map(){const isS=st.mv==='spot',L=isS?SP:H;if(st.mi>=L.length)st.mi=0;const cur=L[st.mi],q=isS?cur.q+', Taichung':cur.en;
+document.querySelectorAll('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===st.mv));
+const src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&hl=ko&output=embed';if($('map').getAttribute('src')!==src)$('map').setAttribute('src',src);
+$('map').title=(isS?cur.n:cur.a)+' 지도';$('map-open').href=GM(q);$('map-sub').textContent='지금 보는 곳: '+(isS?cur.n:cur.a);
+$('map-hdr').textContent=isS?'추천 동선 · 18일 도착 → 20일 귀국':'숙소 위치';
+$('map-list').innerHTML=L.map((x,i)=>`<button class="row" data-mi="${i}" aria-pressed="${i===st.mi}"><div><div>${isS?x.n:x.a}</div><div class="rt">${isS?x.t:x.area}</div></div><div class="rr">${isS?`<span class="day">${x.d}</span>`:x.sc.toFixed(1)}${i===st.mi?ck:sp}</div></button>`).join('');
+$('map-foot').textContent=isS?'날짜 표시는 제안 동선입니다. 운영 시간과 휴무일은 구글맵에서 확인하세요.':'숙소를 비교한 뒤 숙소 탭에서 패키지에 담을 수 있습니다.'}
+function logR(){const box=$('log-list');box.innerHTML='';$('log-hdr').hidden=!logs.length;if(!logs.length)return;const m=Math.min(...logs.map(x=>x.p));
+logs.forEach(x=>{const r=document.createElement('div');r.className='row';const a=document.createElement('div');const t=document.createElement('div');t.textContent=x.i;const s=document.createElement('div');s.className='rt';s.textContent=x.t+' · '+x.s;a.append(t,s);const v=document.createElement('div');v.className='rr';v.textContent=x.p.toLocaleString()+'원';if(x.p===m){const b=document.createElement('span');b.className='low';b.textContent='최저';v.prepend(b)}r.append(a,v);box.append(r)})}
+function go(t){st.tab=t;['fly','pkg','stay','map'].forEach(k=>$('s-'+k).hidden=k!==t);document.querySelectorAll('[data-tab]').forEach(b=>{b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});if(t==='map')map();window.scrollTo(0,0);save()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.tab)go(d.tab);
+else if(d.p){[st.o,st.r,st.h]=PRE[d.p];pkg();fly();stay();save()}
+else if(d.dir){st.dir=d.dir;fly();save()}
+else if(d.f){st[st.dir]=d.f;fly();pkg();save()}
+else if(d.h){st.h=d.h;stay();pkg();save()}
+else if(d.sort){st.sort=d.sort;stay();save()}
+else if(d.hm){st.mv='stay';st.mi=H.findIndex(x=>x.id===d.hm);go('map')}
+else if(d.mv){st.mv=d.mv;st.mi=0;map();save()}
+else if(d.mi){st.mi=+d.mi;map();save()}
+else if(d.c){const code=CP[+d.c][1];try{navigator.clipboard.writeText(code).then(()=>{b.textContent='복사됨'},()=>{b.textContent=code})}catch(x){b.textContent=code}}});
+$('minus').onclick=()=>{if(st.pax>1){st.pax--;pkg();save()}};$('plus').onclick=()=>{if(st.pax<6){st.pax++;pkg();save()}};
+$('add').onclick=()=>{const i=$('li').value.trim(),p=$('lp').value.replace(/[^0-9]/g,'');if(!i||!p){$('le').textContent='항목과 가격을 모두 입력하세요.';return}
+const d=new Date();logs.unshift({s:$('ls').value,i:i,p:+p,t:(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')});$('li').value='';$('lp').value='';save();logR()};
+['li','lp'].forEach(k=>$(k).addEventListener('input',()=>$('le').textContent=''));
+function tick(){const ms=Date.UTC(2026,11,16,15,0,0)-Date.now();$('cd').textContent=ms<=0?'결정 마감':'자정까지 '+Math.floor(ms/3600000)+'시간 '+String(Math.floor(ms%3600000/60000)).padStart(2,'0')+'분'}
+links('go-fly',GOF);links('go-pkg',GOP);pkg();fly();stay();logR();go(st.tab);tick();setInterval(tick,30000);
 </script>
 </body>
 </html>
