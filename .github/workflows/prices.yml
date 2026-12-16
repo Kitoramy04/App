@@ -1,0 +1,32 @@
+name: Update Taichung prices
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taichung-prices
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scrape prices
+        run: node taichung/scrape.mjs
+      - name: Commit
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add taichung/prices.json taichung/debug.txt
+          git diff --cached --quiet || git commit -m "prices: $(date -u +%FT%RZ)"
+          git push
