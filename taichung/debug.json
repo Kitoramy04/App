@@ -1,21 +1,11 @@
 {
- "run": "2026-12-17T03:03:08.170Z",
- "slow": true,
+ "run": "2026-12-17T09:40:42.517Z",
+ "slow": false,
  "lines": [
   "tikitikit http=429 ",
   "tikitikit http=429 ",
   "tikitikit items=0 first=null",
-  "trip out http=200 back http=200 out=0 back=0 rt=0",
-  "kayak http=200 airlines=jin,trinity,ke",
-  "koreanair http=403 items=0",
-  "skyscanner http=200 decLow=",
-  "hotel olah price=60124 date=12-19 prov=[[\"트립닷컴\",60124],[\"Priceline\",64746],[\"아고다\",70718]] sample= 트립닷컴 60,124원 상품 확인 Priceline 64,746원 상품 확인 아고다 70,718원 상품 확인 Olah Poshtel - 타이중 스테이션 ",
-  "hotel hie price=81686 date=12-22 prov=[[\"아고다\",81686],[\"Stayforlong\",82493],[\"하나투어\",83525]] sample= 아고다 81,686원 상품 확인 Stayforlong 82,493원 상품 확인 하나투어 83,525원 상품 확인 홀리데이 인 익스프레스, 타이중 스테이션 ",
-  "hotel retro price=42536 date=12-22 prov=[[\"아고다\",42536],[\"호텔패스\",46363],[\"아고다\",51808]] sample= 아고다 42,536원 상품 확인 호텔패스 46,363원 상품 확인 아고다 51,808원 상품 확인 레트로 타이중 ",
-  "hotel dadun price=56478 date=12-22 prov=[[\"Priceline\",56478],[\"호텔스닷컴\",61844],[\"익스피디아\",72722]] sample= Priceline 56,478원 상품 확인 호텔스닷컴 61,844원 상품 확인 익스피디아 72,722원 상품 확인 체크 인 셀렉트 타이중 다둔 ",
-  "hotel windsor price=133914 date=12-20 prov=[[\"아고다\",133914],[\"Priceline\",140708],[\"아고다\",162149]] sample= 아고다 133,914원 상품 확인 Priceline 140,708원 상품 확인 아고다 162,149원 상품 확인 윈저 호텔 타이중 ",
-  "coupons agoda=11",
-  "coupons trip=27"
+  "trip out http=200 back http=200 out=0 back=0 rt=0"
  ],
  "tripSample": " Challenge Validation "
 }
