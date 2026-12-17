@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0f;--cell:#17171c;--cell2:#202027;--line:#2c2c34;--ink:#f4f4f6;--ink2:#a9a9b3;--ink3:#6f6f7a;--d1:#ff9a5c;--d2:#4fd1ae;--d3:#6aa9ff;--info:#c4a6ff;--rain:#6aa9ff;--warn:#ffcf5c;--tint:var(--d1)}
-body[data-tab="2"]{--tint:var(--d2)}body[data-tab="3"]{--tint:var(--d3)}body[data-tab="i"]{--tint:var(--info)}
+body[data-tab="2"]{--tint:var(--d2)}body[data-tab="3"]{--tint:var(--d3)}body[data-tab="i"]{--tint:var(--info)}body[data-tab="c"]{--tint:var(--warn)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -88,11 +88,16 @@ body.editing .add{display:grid;grid-template-columns:96px minmax(0,1fr) auto}
 .kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 10px;font-size:15px;margin:0}
 .kv dt{color:var(--ink2)}.kv dd{margin:0}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(14,14,18,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
-nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .tab{background:none;border:0;min-height:52px;border-radius:12px;color:var(--ink3);font-weight:700;font-size:13px;line-height:1.2;cursor:pointer}
 .tab b{display:block;font-size:16px}
 .tab[aria-selected=true]{color:var(--tint);background:var(--cell)}
 section[hidden]{display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--cell);color:var(--ink2);font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tint);color:#0b0b0f;border-color:transparent}
+.cand{margin-top:12px}.cand .board,.cand .alt{margin-top:8px}.cand .go,.cand .putin{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cand .cost{font-weight:750;margin-top:8px;font-size:15px}.grp{margin:22px 0 0;font-size:15px;color:var(--ink2);font-weight:750}
 </style>
 </head>
 <body data-tab="1">
@@ -123,6 +128,12 @@ section[hidden]{display:none}
 <div id="dnote"></div>
 </section>
 
+<section id="cand" hidden>
+<div class="chips" id="cf" role="group" aria-label="후보 고르기"></div>
+<div id="cl"></div>
+<p class="mut small" style="margin-top:16px">차비는 호텔에서 우버·택시로 갈 때 대략값이에요. 영업시간과 쉬는 날은 가기 전에 구글맵으로 한 번 더 확인하세요. '일정에 넣기'를 누르면 적어 둔 추천 시간으로 그날 일정에 들어가고, 시간은 일정 편집에서 바꾸면 돼요.</p>
+</section>
+
 <section id="info" hidden>
 <h2>교통 한눈에</h2>
 <div class="list" id="tr"></div>
@@ -149,6 +160,7 @@ section[hidden]{display:none}
 <button class="tab" role="tab" data-t="1"><b>1일차</b>12/18 금</button>
 <button class="tab" role="tab" data-t="2"><b>2일차</b>12/19 토</button>
 <button class="tab" role="tab" data-t="3"><b>3일차</b>12/20 일</button>
+<button class="tab" role="tab" data-t="c"><b>후보</b>맛집·구경</button>
 <button class="tab" role="tab" data-t="i"><b>정보</b>교통·지도</button>
 </div></nav>
 
@@ -265,7 +277,8 @@ ${l.b?`<div class="board">탈 곳 · ${l.b}</div>`:''}${l.a?`<div class="alt">${
 function render(){
 document.body.dataset.tab=tab;
 document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===tab)));
-const isInfo=tab==='i';$('day').hidden=isInfo;$('info').hidden=!isInfo;
+const isInfo=tab==='i',isC=tab==='c';$('day').hidden=isInfo||isC;$('info').hidden=!isInfo;$('cand').hidden=!isC;
+if(isC){$('ttl').innerHTML='후보 <em>맛집·카페·구경</em>';$('lead').textContent='시간이 남거나 비가 올 때 골라 넣는 곳들. 어디와 가까운지, 어떻게 가는지 함께 적었어요.';renderCand();return}
 if(isInfo){$('ttl').innerHTML='여행 <em>정보</em>';$('lead').textContent='교통, 환율, 구글 내 지도용 파일, 숙소와 비행기.';renderInfo();return}
 const D=DAYS[tab],pl=planOf(tab);
 $('ttl').innerHTML=`${tab}일차 <em>${D.w}</em>`;$('lead').textContent=D.lead;
@@ -325,6 +338,50 @@ $('wx-r').textContent='날씨 새로고침';renderWx();
 if(!wx)$('wx-src').textContent='실시간 예보를 못 받아 저장된 예보를 보여 줘요';
 }
 
+const CG={near:'숙소 근처 · 걸어서',west:'심계신촌·초오도 쪽 · 2일차 오전 동선',far:'서쪽 · 2일차 고미습지 가는 길',sea:'바다 쪽 · 고미습지 근처',day:'하루·반나절 코스 · 멀리'};
+const C=[
+{k:'c_park',g:'near',n:'타이중 공원',zh:'台中公園',q:'台中公園',d:'1903년에 만든 오래된 공원. 호수 가운데 정자(湖心亭)가 상징. 아침 산책이나 체조하는 동네 사람들 구경.',tg:['구경','산책'],near:['hotel','숙소에서 걸어서 15분쯤'],how:'걸어서 가요. 비 오면 우버 5분.',c:null,t:'08:00'},
+{k:'c_green',g:'near',n:'뤼콩 철도',zh:'綠空鐵道1908',q:'綠空鐵道1908 台中',d:'옛 철길 고가를 공원으로 바꾼 산책길. 옛 타이중역 옆에서 시작해 철길 따라 걸어요.',tg:['구경','산책'],near:['oldst','옛 타이중역 바로 옆'],how:'숙소에서 걸어서 5~10분. 1일차 밤이나 3일차 오전에 끼우기 좋아요.',c:null,t:'10:00'},
+{k:'c_asean',g:'near',n:'동협광장 (옛 제일광장)',zh:'東協廣場',q:'東協廣場 台中',d:'오래된 쇼핑몰에 동남아 식당·식료품점이 모인 곳. 대만 영화에 나올 법한 낡은 건물과 동네 분위기.',tg:['구경','동네'],near:['lvc','뤼촨 바로 건너편'],how:'숙소에서 걸어서 10분.',c:null,t:'20:50'},
+{k:'c_kamo',g:'near',n:'카모가모',zh:'KAMOGAMO',q:'KAMOGAMO 台中 台灣大道一段1號',d:'옛 타이중역 플랫폼 위에 있는 디저트 카페. 철마다 바뀌는 과일 디저트 접시가 대표.',tg:['카페','디저트'],near:['oldst','옛 타이중역 안'],how:'숙소에서 걸어서 5~10분.',c:null,t:'14:00'},
+{k:'c_yizhong',g:'near',n:'이중가 + 일중 펑런빙',zh:'一中街 · 一中豐仁冰',q:'一中豐仁冰 台中市北區育才街3巷4-6號',d:'고등학교·대학교 앞 학생 거리. 1946년부터 한 빙수집(매실 빙수에 단팥·샴페인 아이스크림), 상허위안 루웨이(上和園滷味), 푸저우 군만두 노점도.',tg:['맛집','디저트','밤'],near:['hotel','숙소 북쪽 2km쯤'],how:'우버 7분쯤, 걸으면 25분. 타이중 공원을 지나서 걸어가도 좋아요.',c:[100,150],t:'21:00'},
+{k:'c_mk5',g:'west',n:'제5시장',zh:'第五市場',q:'台中第五市場',d:'로컬 아침·점심 시장. 50년 된 太空紅茶冰(아이스 홍차, 樂群街41-1號, 07~16시, 목요일 쉼), 굴죽(蚵仔粥), 손국수 미셴.',tg:['맛집','로컬','아침·점심'],near:['shenji','심계신촌에서 걸어서 10분'],how:'숙소에서 우버 8분. 2일차 호텔 조식 뒤 춘수당 가기 전에 홍차만 사도 좋아요.',c:[120,180],t:'10:00'},
+{k:'c_lit',g:'west',n:'타이중 문학관',zh:'臺中文學館',q:'臺中文學館',d:'일본 시대 경찰 숙소를 고친 곳. 큰 반얀나무 아래 마당, 조용한 동네 골목.',tg:['구경','동네'],near:['shenji','제5시장 바로 옆, 심계신촌에서 걸어서 10분'],how:'제5시장과 묶어서 가요.',c:[120,180],t:'10:30'},
+{k:'c_fantasy',g:'west',n:'판터시 뤼광 계획',zh:'范特喜綠光計畫',q:'范特喜綠光計畫 台中',d:'옛 기숙사 골목을 작은 가게·카페로 바꾼 곳. 담쟁이 덮인 낮은 건물 사이를 걷는 맛.',tg:['구경','동네','카페'],near:['shenji','심계신촌에서 걸어서 5분'],how:'심계신촌 갈 때 같이.',c:[120,180],t:'12:30'},
+{k:'c_liyu',g:'west',n:'리위 카페',zh:'離域 Café',q:'離域 Café 台中市西區昇平街67號',d:'밤늦게까지 하는 카페(평일 15시~자정). 캐러멜 푸딩, 바스크 치즈케이크. 1인 최소 주문 NT$250쯤.',tg:['카페','밤'],near:['shenji','심계신촌 근처'],how:'숙소에서 우버 8분. 야시장 다녀와서 한 잔 하기에도.',c:[120,180],t:'21:30'},
+{k:'c_hecho',g:'west',n:'헤초 커피',zh:'Hecho 做咖啡',q:'Hecho 做咖啡 台中',d:'초오도 골목의 오래된 카페. 2025년에 스페인 거리 카페 분위기로 새로 열었어요. 브런치·식사도.',tg:['카페'],near:['gw','초오도 골목 안'],how:'2일차 초오도에서 쉬는 시간에.',c:[150,220],t:'14:30'},
+{k:'c_nod',g:'west',n:'NOD 커피&사케',zh:'NOD | COFFEE&SAKE',q:'NOD COFFEE SAKE 台中市西區向上北路167號',d:'낮엔 커피, 밤엔 사케(14시~자정).',tg:['카페','밤'],near:['ntmofa','국립대만미술관에서 우버 5분'],how:'미술관 보고 쉬어 가기.',c:[150,220],t:'14:00'},
+{k:'c_nmns',g:'west',n:'국립자연과학박물관',zh:'國立自然科學博物館',q:'國立自然科學博物館',d:'공룡관과 큰 유리 온실 식물원. 비 오는 날 반나절 보내기 좋아요.',tg:['구경','비 와도 OK'],near:['gw','초오도 북쪽 끝에서 걸어서 10분'],how:'초오도를 따라 북쪽으로 걸어요.',c:[150,220],t:'13:00'},
+{k:'c_cmp',g:'west',n:'친메이 청핀 뤼위안다오',zh:'勤美誠品綠園道',q:'勤美誠品綠園道',d:'초오도 옆 쇼핑몰·서점. 비 피하면서 구경하기.',tg:['구경','비 와도 OK','쇼핑'],near:['gw','초오도 바로 옆'],how:'초오도에서 걸어서.',c:[150,220],t:'15:00'},
+{k:'c_opera',g:'far',n:'타이중 국가가극원',zh:'臺中國家歌劇院',q:'臺中國家歌劇院',d:'이토 도요가 설계한 동굴 같은 곡면 건물. 공연을 안 봐도 건물 안과 옥상 정원을 둘러볼 수 있어요. 밤 조명도 예뻐요.',tg:['구경','비 와도 OK','건축'],near:['gw','초오도에서 우버 15분'],how:'2일차 초오도 → 가극원 → 고미습지로 이어도 돼요.',c:[200,280],t:'15:00'},
+{k:'c_maple',g:'far',n:'추훙구 공원',zh:'秋紅谷',q:'秋紅谷景觀生態公園',d:'빌딩 숲 가운데 움푹 들어간 호수 공원.',tg:['구경','산책'],near:['c_opera','가극원에서 걸어서 5~10분'],how:'가극원과 묶어서.',c:[200,280],t:'15:40'},
+{k:'c_gongyi',g:'far',n:'궁이로 고기·훠궈 거리',zh:'公益路 · 屋馬燒肉',q:'屋馬燒肉 公益店',d:'타이중 사람들이 외식하는 큰길. 예약이 늘 꽉 차는 야키니쿠 우마(屋馬)를 비롯해 고기·훠궈 집이 20곳 넘게 모여 있어요.',tg:['맛집','저녁','비 와도 OK'],near:['hotel','숙소에서 우버 15분'],how:'우마는 미리 예약해야 해요. 비 와서 야시장이 별로일 때 저녁 대안.',c:[180,250],t:'18:30'},
+{k:'c_luce',g:'far',n:'둥하이대 루스 기념교회',zh:'東海大學 路思義教堂',q:'路思義教堂',d:'이오밍 페이(貝聿銘)가 설계한 노란 기와 곡면 교회. 넓은 캠퍼스 잔디밭과 나무길.',tg:['구경','건축'],near:['tsmc','TSMC 중부과학단지 바로 옆'],how:'2일차 초오도 → 루스 교회(우버 25분) → TSMC 지나서 → 고미습지. 동선에 가장 자연스럽게 끼워요.',c:[300,400],t:'15:30'},
+{k:'c_rainbow',g:'far',n:'무지개 마을',zh:'彩虹眷村',q:'彩虹眷村',d:'할아버지가 집과 골목 벽에 그림을 그린 옛 군인 마을. 작아서 30분이면 충분.',tg:['구경','사진'],near:['hotel','숙소 남서쪽 10km쯤'],how:'우버 25분. 가는 길에 있는 곳이 없어 따로 다녀와야 해요.',c:[300,400],t:'10:00'},
+{k:'c_wuqi',g:'sea',n:'우치 어항',zh:'梧棲漁港',q:'梧棲漁港',d:'고미습지 옆 항구. 수산 시장에서 해산물을 고르면 바로 요리해 주는 식당들.',tg:['맛집','저녁','해산물'],near:['gaomei','고미습지에서 차로 15분'],how:'노을 보고 여기서 저녁, 펑자야시장 대신. 시내 호텔까지는 우버 40분 NT$600~800.',c:[700,1000],t:'18:00'},
+{k:'c_sml',g:'day',n:'일월담',zh:'日月潭',q:'日月潭 水社碼頭',d:'대만에서 가장 큰 호수. 배 타고 수사 부두 → 이다샤오(伊達邵) 부두, 향산 방문객센터에서 호수 전망.',tg:['구경','하루 코스'],near:['hotel','타이중에서 남동쪽 1시간~1시간 30분'],how:'버스: 타이완하오싱 일월담선 6670번. 타이중역 옆 臺中轉運中心(옛 干城站)이나 고속철 타이중역에서 타요. 1시간 30분쯤, 편도 NT$193쯤, 이지카드 돼요. 차: 1시간~1시간 10분, 편도 NT$1,700~2,000(콜·대절 기준). 3일차는 비행기 때문에 무리, 2일차를 통째로 쓰면 가능해요. 비 오면 경치가 반감돼요.',c:[1700,2000],t:'08:30'},
+{k:'c_lukang',g:'day',n:'루강 옛 거리',zh:'鹿港老街',q:'鹿港老街',d:'청나라 때 항구 마을. 붉은 벽돌 골목, 톈허우궁(天后宮), 옛날 과자집.',tg:['구경','동네','반나절'],near:['hotel','타이중에서 차로 50분~1시간'],how:'우버로 가는 게 편해요. 반나절이면 돼요.',c:[900,1200],t:'09:30'},
+{k:'c_guguan',g:'day',n:'구관 온천',zh:'谷關溫泉',q:'谷關溫泉',d:'타이중의 대표 온천 마을, 산속 계곡.',tg:['온천','멀리'],near:['hotel','타이중에서 차로 1시간 30분'],how:'이번 일정엔 멀어서 비추. 꼭 가고 싶으면 2일차를 통째로.',c:[1500,2000],t:'10:00'}];
+C.forEach(c=>{P[c.k]={n:c.n,zh:c.zh,q:c.q,d:c.d,tg:c.tg.slice(0,2)}});
+const CF=['전체','맛집','카페','구경','비 와도 OK','하루 코스'];
+let cf='전체';
+function renderCand(){
+$('cf').innerHTML=CF.map(x=>`<button class="chip" data-cf="${x}" aria-pressed="${x===cf}">${x}</button>`).join('');
+const hit=c=>cf==='전체'||c.tg.includes(cf)||(cf==='하루 코스'&&c.g==='day')||(cf==='맛집'&&c.tg.includes('디저트'));
+let h='';
+Object.keys(CG).forEach(g=>{const xs=C.filter(c=>c.g===g&&hit(c));if(!xs.length)return;h+=`<h2 class="grp">${CG[g]}</h2>`;
+xs.forEach(c=>{const nk=c.near[0],np=place(nk),H=place('hotel'),dm=c.c?'driving':'walking';
+h+=`<div class="card cand"><div class="pn">${esc(c.n)}<span class="zh">${esc(c.zh)}</span></div>
+<div class="tags">${c.tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+<p class="pd">${esc(c.d)}</p>
+<div class="board">가까운 일정 · <b>${esc(np.n)}</b> · ${esc(c.near[1])}</div>
+<div class="alt">가는 법 · ${esc(c.how)}</div>
+<div class="cost">${c.c?`호텔에서 차로 NT$${c.c[0].toLocaleString()}~${c.c[1].toLocaleString()} <span class="mut small">약 ${won(c.c[0])}~${won(c.c[1])}원</span>`:'걸어서 무료'}</div>
+<div class="go"><a class="btn sm" target="_blank" rel="noopener" href="${GM(c.q)}">구글맵 장소</a><a class="btn sm" target="_blank" rel="noopener" href="${DIR(H.q,c.q,dm)}">호텔에서 ${c.c?'차로':'걷기'}</a><a class="btn sm" target="_blank" rel="noopener" href="${DIR(H.q,c.q,'transit')}">호텔에서 대중교통</a>${nk!=='hotel'?`<a class="btn sm" target="_blank" rel="noopener" href="${DIR(np.q,c.q,'walking')}">${esc(np.n)}에서 걷기</a><a class="btn sm" target="_blank" rel="noopener" href="${DIR(np.q,c.q,'driving')}">${esc(np.n)}에서 차로</a>`:''}</div>
+<div class="putin"><span class="mut small" style="align-self:center">일정에 넣기</span>${['1','2','3'].map(d=>`<button class="btn sm" data-put="${d}" data-k="${c.k}">${d}일차</button>`).join('')}</div></div>`})});
+$('cl').innerHTML=h||'<p class="mut">해당하는 후보가 없어요.</p>';
+}
+
 function renderInfo(){
 $('fx').value=fx;
 const T=[
@@ -346,6 +403,8 @@ document.addEventListener('click',e=>{
 const t=e.target.closest('button');if(!t)return;
 if(t.dataset.t){tab=t.dataset.t;LS.set('tc-tab',tab);render();scrollTo(0,0);return}
 if(t.dataset.csv){csv(t.dataset.csv);return}
+if(t.dataset.cf){cf=t.dataset.cf;renderCand();return}
+if(t.dataset.put){const d=t.dataset.put,c=C.find(x=>x.k===t.dataset.k);if(!plans[d])plans[d]=planOf(d);plans[d].push([c.t,c.k,'후보에서 넣음']);plans[d].sort((x,y)=>x[0].localeCompare(y[0]));save();t.textContent=d+'일차 '+c.t+' 넣음';t.disabled=true;return}
 if(t.dataset.rmPh){delete myph[t.dataset.rmPh];LS.set('tc-myph',myph);render();return}
 if(t.dataset.del!=null){mine().splice(+t.dataset.del,1);save();render()}
 else if(t.dataset.up!=null){const i=+t.dataset.up,a=mine();if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];save();render()}}
@@ -364,7 +423,7 @@ const key=Object.keys(P).find(k=>P[k].n===n||P[k].zh===n)||n;
 mine().push([t,key,'']);mine().sort((x,y)=>x[0].localeCompare(y[0]));save();$('add-n').value='';render()};
 $('reset').onclick=()=>{delete plans[tab];save();render()};
 $('wx-r').onclick=()=>loadWx(true);
-if(!DAYS[tab]&&tab!=='i')tab='1';
+if(!DAYS[tab]&&tab!=='i'&&tab!=='c')tab='1';
 render();loadWx(false);
 }
 </script>
