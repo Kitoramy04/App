@@ -157,14 +157,14 @@ section[hidden]{display:none}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=640';
+const FP=f=>/^https?:/.test(f)?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=640';
 const GM=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const DIR=(a,b,m)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+m;
 
 /* 장소: q=구글맵 검색어, ph=눈으로 확인한 공개 사진(위키미디어 공용 파일 이름). 맞는 사진이 없으면 비워 두고 구글맵으로 보냄 */
 const P={
 rmq:{n:'타이중 공항',zh:'臺中國際機場',q:'臺中國際機場',d:'작은 공항이라 내리고 나오는 데 오래 안 걸려요. 나오면 비행기 모드 끄고 대만 eSIM 켜기.',tg:['도착·출발'],ph:['Taichung Airport Terminal 2 Arrival lobby 2019.jpg', 'Taichung Airport Terminal 1 lobby 2019.jpg']},
-hotel:{n:'호텔 이스트 타이중',zh:'台中東旅',q:'台中市中區台灣大道一段201號',d:'타이완대로 1단, 옛 시내 한가운데. 체크인 때 예약자 여권과 예약 확인서. 조식 2인 포함.',tg:['숙소']},
+hotel:{n:'호텔 이스트 타이중',zh:'台中東旅',q:'台中市中區台灣大道一段201號',d:'타이완대로 1단, 옛 시내 한가운데. 체크인 때 예약자 여권과 예약 확인서. 조식 2인 포함.',tg:['숙소'],ph:['https://ak-d.tripcdn.com/images/0203s1200087kn9ky9DE1_R_960_660_R5_D.jpg', 'https://ak-d.tripcdn.com/images/1mc1212000cspgb9iE9F1_R_960_660_R5_D.jpg'],pc:['호텔 입구', '객실']},
 qyc:{n:'심원춘',zh:'沁園春',q:'沁園春 台中市中區台灣大道一段129號',d:'1949년부터 한 상하이식 노포. 샤오롱바오, 새우볶음밥, 우육면.',tg:['꼭 가기','저녁'],ph:['Xiaolongbao in a steamer, Taipei, March 2026.jpg', 'Taiwanese Beef Noodle Soup.jpg'],pc:['샤오롱바오 (메뉴 예시)', '우육면 (메뉴 예시)']},
 miya:{n:'궁원안과',zh:'宮原眼科',q:'宮原眼科',d:'일제강점기 안과 건물을 디저트 가게로 바꾼 곳. 책장 같은 실내와 아이스크림(토핑 여러 개). 밤 10시쯤까지.',tg:['구경','디저트'],ph:['June 2023 Miyahara Eye Hospital.jpg', 'June 2023 entrance of Miyahara Ice Cream at Miyahara Eye Hospital.jpg']},
 lvc:{n:'뤼촨 강변',zh:'綠川水岸廊道',q:'綠川水岸廊道',d:'궁원안과 앞을 흐르는 작은 강을 정비한 산책로. 밤 조명이 예뻐요.',tg:['산책'],ph:['台中櫻橋 20250525.jpg', '綠川 舊台中酒廠段.jpg']},
