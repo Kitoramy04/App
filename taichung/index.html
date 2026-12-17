@@ -165,19 +165,21 @@ const DIR=(a,b,m)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURICom
 const P={
 rmq:{n:'타이중 공항',zh:'臺中國際機場',q:'臺中國際機場',d:'작은 공항이라 내리고 나오는 데 오래 안 걸려요. 나오면 비행기 모드 끄고 대만 eSIM 켜기.',tg:['도착·출발'],ph:['Taichung Airport Terminal 2 Arrival lobby 2019.jpg', 'Taichung Airport Terminal 1 lobby 2019.jpg']},
 hotel:{n:'호텔 이스트 타이중',zh:'台中東旅',q:'台中市中區台灣大道一段201號',d:'타이완대로 1단, 옛 시내 한가운데. 체크인 때 예약자 여권과 예약 확인서. 조식 2인 포함.',tg:['숙소']},
-qyc:{n:'심원춘',zh:'沁園春',q:'沁園春 台中市中區台灣大道一段129號',d:'1949년부터 한 상하이식 노포. 샤오롱바오, 새우볶음밥, 우육면.',tg:['꼭 가기','저녁'],ph:['Xiaolongbao in a steamer, Taipei, March 2026.jpg', 'Fried rice of Feng Qing Yang restaurant.jpg'],pc:['샤오롱바오 (메뉴 예시)', '새우볶음밥 (메뉴 예시)']},
+qyc:{n:'심원춘',zh:'沁園春',q:'沁園春 台中市中區台灣大道一段129號',d:'1949년부터 한 상하이식 노포. 샤오롱바오, 새우볶음밥, 우육면.',tg:['꼭 가기','저녁'],ph:['Xiaolongbao in a steamer, Taipei, March 2026.jpg', 'Taiwanese Beef Noodle Soup.jpg'],pc:['샤오롱바오 (메뉴 예시)', '우육면 (메뉴 예시)']},
 miya:{n:'궁원안과',zh:'宮原眼科',q:'宮原眼科',d:'일제강점기 안과 건물을 디저트 가게로 바꾼 곳. 책장 같은 실내와 아이스크림(토핑 여러 개). 밤 10시쯤까지.',tg:['구경','디저트'],ph:['June 2023 Miyahara Eye Hospital.jpg', 'June 2023 entrance of Miyahara Ice Cream at Miyahara Eye Hospital.jpg']},
 lvc:{n:'뤼촨 강변',zh:'綠川水岸廊道',q:'綠川水岸廊道',d:'궁원안과 앞을 흐르는 작은 강을 정비한 산책로. 밤 조명이 예뻐요.',tg:['산책'],ph:['台中櫻橋 20250525.jpg', '綠川 舊台中酒廠段.jpg']},
 oldst:{n:'옛 타이중역',zh:'臺中驛 舊站',q:'臺中車站 舊站',d:'1917년 붉은 벽돌 역사. 새 역 바로 옆이라 지나가면서 보기 좋아요.',tg:['구경'],ph:['Old_TRA_Taichung_station_May_2020.jpg','臺中車站01.jpg']},
-mk2:{n:'제2시장',zh:'第二市場',q:'台中市第二市場',d:'1917년부터 이어 온 로컬 시장. 루러우판(李海魯肉飯·山河魯肉飯), 라오라이 홍차(老賴紅茶), 무 케이크. 오전~이른 오후에 가야 열려 있어요.',tg:['로컬','아침·점심'],ph:['台中第二市場.jpg', 'Braised pork rice in Taichung.jpg'],pc:['제2시장 입구', '루러우판 (리하이)']},
+mk2:{n:'제2시장',zh:'第二市場',q:'台中市第二市場',d:'1917년부터 이어 온 로컬 시장. 루러우판(李海魯肉飯·山河魯肉飯), 라오라이 홍차(老賴紅茶), 무 케이크. 오전~이른 오후에 가야 열려 있어요.',tg:['로컬','아침·점심'],ph:['第二市場 (1).jpg', '臺中第二市場六角樓.JPG'],pc:['제2시장 앞 거리', '시장 가운데 육각루']},
 cst:{n:'춘수당 원조점',zh:'春水堂 四維創始店',q:'春水堂 台中市西區四維街30號',d:'버블티(전주나이차)를 처음 만든 집. 우롱 버블티, 쿵푸면, 두부 간식. 주말엔 대기가 있을 수 있어요.',tg:['꼭 가기','점심'],ph:['PearlMilkTea-ChunShuiTang-Taichung.jpg', 'Kung Fu Noodles.jpg'],pc:['춘수당 버블티', '춘수당 쿵푸면']},
 shenji:{n:'심계신촌',zh:'審計新村',q:'審計新村',d:'옛 공무원 관사를 작은 가게·카페로 바꾼 골목. 주말에 마켓이 서고 동네 분위기가 좋아요.',tg:['동네 구경'],ph:['Shenji_New_Village_view1_201905.jpg','Shenji_New_Village_201905.jpg']},
 ntmofa:{n:'국립대만미술관',zh:'國立臺灣美術館',q:'國立臺灣美術館',d:'무료. 크고 깔끔한 현대미술관과 야외 조각 정원. 월요일 휴관, 주말엔 오후 6시까지.',tg:['실내','무료'],ph:['國立臺灣美術館景1.jpg', '國立台灣美術館外觀 20091115.jpg']},
 gw:{n:'초오도 녹지',zh:'草悟道',q:'草悟道',d:'미술관에서 자연과학박물관까지 이어지는 긴 공원길. 카페와 서점(勤美誠品)이 붙어 있어요.',tg:['산책','카페'],ph:['201503 台中 草悟道 11753732774 67c6d797ec o.jpg', 'Calligraphy Greenway Square.jpg']},
 gaomei:{n:'고미습지',zh:'高美濕地',q:'高美濕地',d:'바다 위 나무 데크와 풍력발전기, 노을 명소. 바람이 세고 추우니 겉옷 필수. 밀물 때 데크 일부가 닫힐 수 있어요.',tg:['꼭 가기','노을'],ph:['Sunset_of_Gaomei_Wetland.JPG', 'Gaomei Wetland kuocw 416 555594017.jpg']},
-fj:{n:'펑자야시장',zh:'逢甲夜市',q:'逢甲夜市',d:'타이중에서 가장 큰 야시장. 대왕 닭튀김, 오징어구이, 치즈감자, 버블티. 저녁 6시쯤부터 붐벼요.',tg:['꼭 가기','저녁'],ph:['2009-03-21 Jipai by Hot-Star Large Fried Chicken.jpg', 'Crowds on Fuxing Road 20120417 night.jpg'],pc:['대왕 닭튀김 (메뉴 예시)', '펑자야시장 거리']},
+fj:{n:'펑자야시장',zh:'逢甲夜市',q:'逢甲夜市',d:'타이중에서 가장 큰 야시장. 대왕 닭튀김, 오징어구이, 치즈감자, 버블티. 저녁 6시쯤부터 붐벼요.',tg:['꼭 가기','저녁'],ph:['2009-03-21 Jipai by Hot-Star Large Fried Chicken.jpg', 'Crowds on Fuxing Road 20120417 night.jpg'],pc:['지파이 · 대왕 닭튀김 (메뉴 예시)', '펑자야시장 거리']},
 hrz:{n:'홍루이젠',zh:'洪瑞珍',q:'洪瑞珍 台中',d:'타이중에서 시작한 샌드위치 집. 햄치즈 샌드위치를 몇 개 사서 간식·비행기용으로. 지점이 많으니 숙소 근처 지점으로.',tg:['꼭 가기','간식'],ph:['Horng Ryen Jen Ham Sandwich 201507.JPG', 'Horng Ryen Jen Cheese Sandwich (Taiwan).jpg'],pc:['햄 샌드위치', '치즈 샌드위치']},
 tsmc:{n:'TSMC 중부과학단지 공장',zh:'台積電 中科十五廠',q:'台積電 中科十五廠',d:'견학이 안 되고 안으로 못 들어가요. 고미습지 가는 길에 중부과학단지를 지나며 차 안에서 거대한 공장 건물을 보는 정도예요. 본사는 신주(新竹)라 편도 1시간 반 이상 걸려 이번 일정엔 무리예요.',tg:['선택','차 안에서']},
+sunrise:{n:'日出 펑리수',zh:'日出 · 宮原眼科',q:'宮原眼科',d:'궁원안과를 운영하는 日出(Dawn Cake)의 펑리수(토봉리수). 궁원안과 1층 매장에서 상자째 팔아요. 시식해 보고 고르기.',tg:['기념품','펑리수'],ph:['Taiwanese Pineapple Cake 001.jpg','鳳梨酥.jpg'],pc:['펑리수 (예시)','속은 파인애플 잼']},
+px:{n:'전롄 마트',zh:'全聯福利中心',q:'全聯福利中心 台中 中區',d:'대만 동네 슈퍼. 누가크래커(牛軋餅), 망고젤리, 우롱차 티백, 과자를 싸게 사기 좋아요. 누가크래커를 전문점에서 사려면 구글맵에서 \'糖村\'(누가 전문점)도 찾아보세요.',tg:['기념품','누가크래커']},
 fourth:{n:'제4신용합작사',zh:'第四信用合作社',q:'第四信用合作社 台中',d:'궁원안과와 같은 회사가 옛 은행 건물에 낸 디저트 가게. 비 올 때 실내에서 쉬기 좋아요.',tg:['실내','디저트']}
 };
 
@@ -199,10 +201,14 @@ const L={
 'gw>gaomei':{m:'car',t:'50~60분',c:[700,1000],b:'녹지 옆 <b>큰길</b>에서 우버 호출 (핀을 차가 설 수 있는 큰길 쪽으로)',a:'15:30쯤 출발해야 노을(17:10쯤) 전에 도착해요. 버스는 갈아타야 하고 오래 걸려 비추.'},
 'gaomei>fj':{m:'car',t:'40~50분',c:[600,800],b:'고미습지 입구 <b>주차장</b>',a:'해 진 뒤엔 차가 잘 안 잡혀요. 갈 때 탄 기사에게 대기·왕복을 부탁하거나, 노을 10분 전부터 미리 호출하세요.'},
 'fj>hotel':{m:'car',t:'25~35분',c:[250,350],b:'야시장 골목엔 차가 못 들어와요. <b>文華路·福星路 같은 큰길</b>로 나와서 호출',a:'밤 9시부터 비 확률이 높아요. 그 전에 출발하면 편해요.'},
+'hotel>cst':{m:'car',t:'10분 안팎',c:[120,180],b:'호텔 앞 <b>타이완대로</b>에서 우버 호출'},
 'hotel>hrz':{m:'walk',t:'가까운 지점까지',b:'구글맵에서 \'洪瑞珍\' 검색 → 가장 가까운 지점'},
 'hrz>mk2':{m:'walk',t:'10분 안팎'},
 'mk2>fourth':{m:'walk',t:'10분 안팎'},
 'fourth>hotel':{m:'walk',t:'10분 안팎'},
+'fourth>sunrise':{m:'walk',t:'1~2분',b:'제4신용합작사 길 건너 궁원안과'},
+'sunrise>px':{m:'walk',t:'가까운 지점까지',b:'구글맵에서 \'全聯\' 검색 → 가장 가까운 지점'},
+'px>hotel':{m:'walk',t:'10분 안팎',a:'짐이 무거우면 호텔에서 바로 우버로 공항 가요.'},
 'hotel>rmq':{m:'car',t:'40~50분',c:[600,800],b:'호텔 앞 <b>타이완대로</b>에서 호출. 프런트에 택시를 불러 달라고 해도 돼요.',a:'15:00 출발 → 15:45 도착 → 18:30 출발.'},
 'hotel>gaomei':{m:'car',t:'50~60분',c:[700,1000]},
 'gaomei>rmq':{m:'car',t:'20~25분',c:[300,450],b:'고미습지 주차장. 공항 가는 차는 미리 호출'}
@@ -213,10 +219,10 @@ const DAYS={
 '1':{date:'2026-12-18',w:'금',lead:'도착해서 숙소 근처 옛 시내만 천천히. 맑고 따뜻한 날이에요.',
 plan:[['16:30','rmq','입국심사 → 공항 편의점에서 이지카드 → 우버'],['18:00','hotel','체크인, 짐 풀기'],['19:00','qyc',''],['20:00','miya',''],['20:30','lvc',''],['20:45','oldst',''],['21:15','hotel','']]},
 '2':{date:'2026-12-19',w:'토',lead:'낮은 흐려도 마른 날. 낮엔 시내 동네 구경, 노을은 고미습지, 저녁은 야시장. 밤 9시부터 비.',
-plan:[['09:00','mk2','오늘은 호텔 조식 대신 시장 아침'],['10:30','cst',''],['12:00','shenji',''],['13:00','ntmofa',''],['14:30','gw','카페에서 쉬다가 15:10 출발'],['15:35','tsmc','내리지 않고 지나가기'],['16:15','gaomei','노을 17:10쯤. 바람막이'],['18:30','fj',''],['20:45','hotel','18:30부터 진에어 체크인 (WQ65SB, KIM·YUN 각각)']],
+plan:[['09:00','hotel','호텔 조식 (포함), 천천히 준비'],['10:30','cst',''],['12:00','shenji',''],['13:00','ntmofa',''],['14:30','gw','카페에서 쉬다가 15:10 출발'],['15:35','tsmc','내리지 않고 지나가기'],['16:15','gaomei','노을 17:10쯤. 바람막이'],['18:30','fj',''],['20:45','hotel','18:30부터 진에어 체크인 (WQ65SB, KIM·YUN 각각)']],
 note:'TSMC를 빼면 15:30에 출발해도 돼요(편집에서 빼기). 날씨가 나빠 고미습지를 못 가면 3일차 플랜 B로 미뤄요.'},
 '3':{date:'2026-12-20',w:'일',lead:'아침 비 → 오후에 갬. 13~17℃로 뚝 떨어져요. 짐 맡기고 호텔 근처에서 먹고 쉬다가 공항으로.',
-plan:[['09:00','hotel','조식, 11시 전 체크아웃하고 짐 맡기기'],['10:30','hrz','샌드위치 사기'],['11:30','mk2','점심'],['13:00','fourth','비 오면 실내에서 쉬기'],['14:30','hotel','짐 찾기, 15:00 출발'],['15:45','rmq','18:30 LJ188 → 인천 22:15']],
+plan:[['09:00','hotel','조식, 11시 전 체크아웃하고 짐 맡기기'],['10:30','hrz','샌드위치 사기'],['11:30','mk2','점심'],['12:45','fourth','디저트, 비 오면 실내에서 쉬기'],['13:30','sunrise','펑리수 사기'],['14:00','px','누가크래커·과자·차 사기'],['14:40','hotel','짐 찾기, 15:00 출발'],['15:45','rmq','18:30 LJ188 → 인천 22:15']],
 note:'플랜 B: 2일차에 고미습지를 못 갔으면 14:00에 짐을 들고 호텔 → 고미습지(50~60분, NT$700~1,000) → 공항(20~25분, NT$300~450). 일요일 15시 이후 비 확률은 14%예요.'}
 };
 
@@ -239,11 +245,13 @@ const won=n=>(Math.round(n*fx/1000)*1000).toLocaleString('ko-KR');
 const place=k=>P[k]||{n:k,zh:'',q:k+' 台中',d:'',tg:['직접 추가']};
 
 const findPhotos=async k=>(P[k]&&P[k].ph)||[];
+let myph=LS.get('tc-myph',{});
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const sc=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
 function fillPhotos(){
 document.querySelectorAll('.ph[data-k]').forEach(async el=>{
-const k=el.dataset.k,p=place(k),fs=await findPhotos(k);
-el.querySelectorAll('a').forEach((a,i)=>{const f=fs[i];if(!f){a.classList.add('none');return}
-const img=new Image();img.alt=p.n+' 사진';img.loading='lazy';img.onerror=()=>{img.remove();a.classList.add('none')};img.src=FP(f);a.prepend(img);const cap=(P[k]&&P[k].pc||[])[i];if(cap){let sp=a.querySelector('span');if(!sp){sp=document.createElement('span');a.append(sp)}sp.textContent=cap}})})}
+const k=el.dataset.k,p=place(k),fs=await findPhotos(k),mine=myph[k]||[];
+el.querySelectorAll('a').forEach((a,i)=>{const f=mine[i]||fs[i];if(!f){a.classList.add('none');return}
+const img=new Image();img.alt=p.n+' 사진';img.loading='lazy';img.onerror=()=>{img.remove();a.classList.add('none')};img.src=mine[i]?f:FP(f);a.prepend(img);const cap=mine[i]?'내 사진':(P[k]&&P[k].pc||[])[i];if(cap){let sp=a.querySelector('span');if(!sp){sp=document.createElement('span');a.append(sp)}sp.textContent=cap}})})}
 
 function legHTML(a,b){
 const pa=place(a),pb=place(b),l=L[a+'>'+b]||{};
@@ -272,6 +280,7 @@ html+=`<div class="stop"><div class="time">${editing?`<input type="time" value="
 ${p.d?`<p class="pd">${esc(p.d)}</p>`:''}
 <div class="tags">${(p.tg||[]).map(x=>`<span class="tag${x==='꼭 가기'?' must':''}">${esc(x)}</span>`).join('')}</div>
 <div class="memo">${esc(memo)}</div>
+${(p.ph||[]).length<2||myph[k]?`<div class="row" style="margin-top:10px"><label class="btn sm">${myph[k]?'내 사진 바꾸기':'사진 넣기 (아고다 캡처 등)'}<input type="file" accept="image/*" multiple hidden data-up-ph="${esc(k)}"></label>${myph[k]?`<button class="btn sm" data-rm-ph="${esc(k)}">내 사진 지우기</button>`:''}</div>`:''}
 <div class="ed"><textarea data-m="${i}" aria-label="메모" placeholder="메모">${esc(memo)}</textarea><button class="btn sm" data-up="${i}">위로</button><button class="btn sm" data-dn="${i}">아래로</button><button class="btn sm" data-del="${i}">빼기</button></div>
 </div></div></div>`});
 $('tl').innerHTML=html;
@@ -337,12 +346,14 @@ document.addEventListener('click',e=>{
 const t=e.target.closest('button');if(!t)return;
 if(t.dataset.t){tab=t.dataset.t;LS.set('tc-tab',tab);render();scrollTo(0,0);return}
 if(t.dataset.csv){csv(t.dataset.csv);return}
+if(t.dataset.rmPh){delete myph[t.dataset.rmPh];LS.set('tc-myph',myph);render();return}
 if(t.dataset.del!=null){mine().splice(+t.dataset.del,1);save();render()}
 else if(t.dataset.up!=null){const i=+t.dataset.up,a=mine();if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];save();render()}}
 else if(t.dataset.dn!=null){const i=+t.dataset.dn,a=mine();if(i<a.length-1){[a[i+1],a[i]]=[a[i],a[i+1]];save();render()}}
 });
 document.addEventListener('change',e=>{
 const t=e.target;
+if(t.dataset.upPh){const k=t.dataset.upPh,fs=[...t.files].slice(0,2);Promise.all(fs.map(shrink)).then(arr=>{if(!arr.length)return;myph[k]=arr;try{localStorage.setItem('tc-myph',JSON.stringify(myph))}catch(err){}render()}).catch(()=>{});return}
 if(t.dataset.i!=null){mine()[+t.dataset.i][0]=t.value;mine().sort((x,y)=>x[0].localeCompare(y[0]));save();render()}
 else if(t.dataset.m!=null){mine()[+t.dataset.m][2]=t.value;save();render()}
 else if(t.id==='fx'){fx=+t.value||45;LS.set('tc-fx',fx)}
