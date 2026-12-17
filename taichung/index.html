@@ -141,7 +141,7 @@ section[hidden]{display:none}
 <dt>오는 편</dt><dd>12/20 LJ188 타이중 18:30 → 인천 22:15<br><span class="mut small">체크인 12/19 18:30부터</span></dd>
 <dt>긴급</dt><dd>경찰 110 · 구급·화재 119 · 관광 안내 0800-011-765</dd>
 </dl></div>
-<p class="mut small" style="margin-top:16px">차비와 이동 시간은 길 상황에 따라 달라지는 대략값이에요. 가게 영업시간은 가기 전에 구글맵으로 한 번 더 확인하세요. 사진은 위키미디어 공용의 공개 사진이고, 누르면 구글맵 장소로 넘어가요.</p>
+<p class="mut small" style="margin-top:16px">차비와 이동 시간은 길 상황에 따라 달라지는 대략값이에요. 가게 영업시간은 가기 전에 구글맵으로 한 번 더 확인하세요. 사진은 위키미디어 공용의 공개 사진이고, 누르면 구글맵 장소 사진으로 넘어가요. 공개 사진이 없는 곳(심원춘, 숙소, 제4신용합작사)은 구글맵에서 보세요.</p>
 </section>
 </div>
 
@@ -161,23 +161,23 @@ const FP=f=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComp
 const GM=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const DIR=(a,b,m)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+m;
 
-/* 장소: q=구글맵 검색어, ph=확인한 공개 사진(위키미디어 공용), cs=모자랄 때 위키미디어에서 찾을 말 */
+/* 장소: q=구글맵 검색어, ph=눈으로 확인한 공개 사진(위키미디어 공용 파일 이름). 맞는 사진이 없으면 비워 두고 구글맵으로 보냄 */
 const P={
-rmq:{n:'타이중 공항',zh:'臺中國際機場',q:'臺中國際機場',d:'작은 공항이라 내리고 나오는 데 오래 안 걸려요. 나오면 비행기 모드 끄고 대만 eSIM 켜기.',tg:['도착·출발'],cs:'Taichung International Airport terminal'},
-hotel:{n:'호텔 이스트 타이중',zh:'台中東旅',q:'台中市中區台灣大道一段201號',d:'타이완대로 1단, 옛 시내 한가운데. 체크인 때 예약자 여권과 예약 확인서. 조식 2인 포함.',tg:['숙소'],cs:'Taiwan Boulevard Taichung'},
-qyc:{n:'심원춘',zh:'沁園春',q:'沁園春 台中市中區台灣大道一段129號',d:'1949년부터 한 상하이식 노포. 샤오롱바오, 새우볶음밥, 우육면.',tg:['꼭 가기','저녁'],cs:'Xiaolongbao'},
-miya:{n:'궁원안과',zh:'宮原眼科',q:'宮原眼科',d:'일제강점기 안과 건물을 디저트 가게로 바꾼 곳. 책장 같은 실내와 아이스크림(토핑 여러 개). 밤 10시쯤까지.',tg:['구경','디저트'],cs:'Miyahara Taichung'},
-lvc:{n:'뤼촨 강변',zh:'綠川水岸廊道',q:'綠川水岸廊道',d:'궁원안과 앞을 흐르는 작은 강을 정비한 산책로. 밤 조명이 예뻐요.',tg:['산책'],cs:'Lyuchuan River Taichung'},
+rmq:{n:'타이중 공항',zh:'臺中國際機場',q:'臺中國際機場',d:'작은 공항이라 내리고 나오는 데 오래 안 걸려요. 나오면 비행기 모드 끄고 대만 eSIM 켜기.',tg:['도착·출발'],ph:['Taichung Airport Terminal 2 Arrival lobby 2019.jpg', 'Taichung Airport Terminal 1 lobby 2019.jpg']},
+hotel:{n:'호텔 이스트 타이중',zh:'台中東旅',q:'台中市中區台灣大道一段201號',d:'타이완대로 1단, 옛 시내 한가운데. 체크인 때 예약자 여권과 예약 확인서. 조식 2인 포함.',tg:['숙소']},
+qyc:{n:'심원춘',zh:'沁園春',q:'沁園春 台中市中區台灣大道一段129號',d:'1949년부터 한 상하이식 노포. 샤오롱바오, 새우볶음밥, 우육면.',tg:['꼭 가기','저녁']},
+miya:{n:'궁원안과',zh:'宮原眼科',q:'宮原眼科',d:'일제강점기 안과 건물을 디저트 가게로 바꾼 곳. 책장 같은 실내와 아이스크림(토핑 여러 개). 밤 10시쯤까지.',tg:['구경','디저트'],ph:['June 2023 Miyahara Eye Hospital.jpg', 'June 2023 entrance of Miyahara Ice Cream at Miyahara Eye Hospital.jpg']},
+lvc:{n:'뤼촨 강변',zh:'綠川水岸廊道',q:'綠川水岸廊道',d:'궁원안과 앞을 흐르는 작은 강을 정비한 산책로. 밤 조명이 예뻐요.',tg:['산책'],ph:['台中櫻橋 20250525.jpg', '綠川 舊台中酒廠段.jpg']},
 oldst:{n:'옛 타이중역',zh:'臺中驛 舊站',q:'臺中車站 舊站',d:'1917년 붉은 벽돌 역사. 새 역 바로 옆이라 지나가면서 보기 좋아요.',tg:['구경'],ph:['Old_TRA_Taichung_station_May_2020.jpg','臺中車站01.jpg']},
-mk2:{n:'제2시장',zh:'第二市場',q:'台中市第二市場',d:'1917년부터 이어 온 로컬 시장. 루러우판(李海魯肉飯·山河魯肉飯), 라오라이 홍차(老賴紅茶), 무 케이크. 오전~이른 오후에 가야 열려 있어요.',tg:['로컬','아침·점심'],ph:['台中第二市場.jpg','Taichung Municipal Second Retail Market.jpg']},
-cst:{n:'춘수당 원조점',zh:'春水堂 四維創始店',q:'春水堂 台中市西區四維街30號',d:'버블티(전주나이차)를 처음 만든 집. 우롱 버블티, 쿵푸면, 두부 간식. 주말엔 대기가 있을 수 있어요.',tg:['꼭 가기','점심'],cs:'Chun Shui Tang'},
+mk2:{n:'제2시장',zh:'第二市場',q:'台中市第二市場',d:'1917년부터 이어 온 로컬 시장. 루러우판(李海魯肉飯·山河魯肉飯), 라오라이 홍차(老賴紅茶), 무 케이크. 오전~이른 오후에 가야 열려 있어요.',tg:['로컬','아침·점심'],ph:['台中第二市場.jpg', 'Braised pork rice in Taichung.jpg']},
+cst:{n:'춘수당 원조점',zh:'春水堂 四維創始店',q:'春水堂 台中市西區四維街30號',d:'버블티(전주나이차)를 처음 만든 집. 우롱 버블티, 쿵푸면, 두부 간식. 주말엔 대기가 있을 수 있어요.',tg:['꼭 가기','점심'],ph:['Chun Shui Tang (Original Store), Taichung, Jan 2025 (1).jpg', 'Chun Shui Tang (Original Store), Taichung, Jan 2025 (2).jpg']},
 shenji:{n:'심계신촌',zh:'審計新村',q:'審計新村',d:'옛 공무원 관사를 작은 가게·카페로 바꾼 골목. 주말에 마켓이 서고 동네 분위기가 좋아요.',tg:['동네 구경'],ph:['Shenji_New_Village_view1_201905.jpg','Shenji_New_Village_201905.jpg']},
-ntmofa:{n:'국립대만미술관',zh:'國立臺灣美術館',q:'國立臺灣美術館',d:'무료. 크고 깔끔한 현대미술관과 야외 조각 정원. 월요일 휴관, 주말엔 오후 6시까지.',tg:['실내','무료'],cs:'National Taiwan Museum of Fine Arts'},
-gw:{n:'초오도 녹지',zh:'草悟道',q:'草悟道',d:'미술관에서 자연과학박물관까지 이어지는 긴 공원길. 카페와 서점(勤美誠品)이 붙어 있어요.',tg:['산책','카페'],cs:'Calligraphy Greenway Taichung'},
-gaomei:{n:'고미습지',zh:'高美濕地',q:'高美濕地',d:'바다 위 나무 데크와 풍력발전기, 노을 명소. 바람이 세고 추우니 겉옷 필수. 밀물 때 데크 일부가 닫힐 수 있어요.',tg:['꼭 가기','노을'],ph:['Sunset_of_Gaomei_Wetland.JPG','Gaomei wetland scenic trail.jpg']},
-fj:{n:'펑자야시장',zh:'逢甲夜市',q:'逢甲夜市',d:'타이중에서 가장 큰 야시장. 대왕 닭튀김, 오징어구이, 치즈감자, 버블티. 저녁 6시쯤부터 붐벼요.',tg:['꼭 가기','저녁'],cs:'Fengjia Night Market'},
-hrz:{n:'홍루이젠',zh:'洪瑞珍',q:'洪瑞珍 台中',d:'타이중에서 시작한 샌드위치 집. 햄치즈 샌드위치를 몇 개 사서 간식·비행기용으로. 지점이 많으니 숙소 근처 지점으로.',tg:['꼭 가기','간식'],cs:'Hung Rui Chen sandwich'},
-fourth:{n:'제4신용합작사',zh:'第四信用合作社',q:'第四信用合作社 台中',d:'궁원안과와 같은 회사가 옛 은행 건물에 낸 디저트 가게. 비 올 때 실내에서 쉬기 좋아요.',tg:['실내','디저트'],cs:'Fourth Credit Cooperative Taichung'}
+ntmofa:{n:'국립대만미술관',zh:'國立臺灣美術館',q:'國立臺灣美術館',d:'무료. 크고 깔끔한 현대미술관과 야외 조각 정원. 월요일 휴관, 주말엔 오후 6시까지.',tg:['실내','무료'],ph:['國立臺灣美術館景1.jpg', '國立台灣美術館外觀 20091115.jpg']},
+gw:{n:'초오도 녹지',zh:'草悟道',q:'草悟道',d:'미술관에서 자연과학박물관까지 이어지는 긴 공원길. 카페와 서점(勤美誠品)이 붙어 있어요.',tg:['산책','카페'],ph:['201503 台中 草悟道 11753732774 67c6d797ec o.jpg', 'Calligraphy Greenway Square.jpg']},
+gaomei:{n:'고미습지',zh:'高美濕地',q:'高美濕地',d:'바다 위 나무 데크와 풍력발전기, 노을 명소. 바람이 세고 추우니 겉옷 필수. 밀물 때 데크 일부가 닫힐 수 있어요.',tg:['꼭 가기','노을'],ph:['Sunset_of_Gaomei_Wetland.JPG', 'Gaomei Wetland kuocw 416 555594017.jpg']},
+fj:{n:'펑자야시장',zh:'逢甲夜市',q:'逢甲夜市',d:'타이중에서 가장 큰 야시장. 대왕 닭튀김, 오징어구이, 치즈감자, 버블티. 저녁 6시쯤부터 붐벼요.',tg:['꼭 가기','저녁'],ph:['逢甲商圈文華路夜市一景.jpg', 'Crowds on Fuxing Road 20120417 night.jpg']},
+hrz:{n:'홍루이젠',zh:'洪瑞珍',q:'洪瑞珍 台中',d:'타이중에서 시작한 샌드위치 집. 햄치즈 샌드위치를 몇 개 사서 간식·비행기용으로. 지점이 많으니 숙소 근처 지점으로.',tg:['꼭 가기','간식'],ph:['Horng Ryen Jen Ham Sandwich 201507.JPG', 'Horng Ryen Jen Cheese Sandwich (Taiwan).jpg']},
+fourth:{n:'제4신용합작사',zh:'第四信用合作社',q:'第四信用合作社 台中',d:'궁원안과와 같은 회사가 옛 은행 건물에 낸 디저트 가게. 비 올 때 실내에서 쉬기 좋아요.',tg:['실내','디저트']}
 };
 
 /* 이동 from>to: m 걷기/차, t 시간, c NT$ 범위, b 탈 곳, a 참고 */
@@ -235,18 +235,7 @@ const save=()=>LS.set('tc-plan-v2',plans);
 const won=n=>(Math.round(n*fx/1000)*1000).toLocaleString('ko-KR');
 const place=k=>P[k]||{n:k,zh:'',q:k+' 台中',d:'',tg:['직접 추가']};
 
-const photoCache=LS.get('tc-ph',{});
-async function findPhotos(k){
-const p=P[k];if(!p)return[];
-const fixed=p.ph||[];if(fixed.length>=2||!p.cs)return fixed;
-if(photoCache[k])return fixed.concat(photoCache[k]).slice(0,2);
-try{
-const u='https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&list=search&srnamespace=6&srlimit=10&srsearch='+encodeURIComponent(p.cs);
-const j=await (await fetch(u)).json();
-const got=(j.query?.search||[]).map(x=>x.title.replace(/^File:/,'')).filter(t=>/\.(jpe?g|png|webp)$/i.test(t)&&!fixed.includes(t)).slice(0,2-fixed.length);
-if(got.length){photoCache[k]=got;LS.set('tc-ph',photoCache)}
-return fixed.concat(got);
-}catch(e){return fixed}}
+const findPhotos=async k=>(P[k]&&P[k].ph)||[];
 function fillPhotos(){
 document.querySelectorAll('.ph[data-k]').forEach(async el=>{
 const k=el.dataset.k,p=place(k),fs=await findPhotos(k);
