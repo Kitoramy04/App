@@ -97,7 +97,15 @@ section[hidden]{display:none}
 .chip{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--cell);color:var(--ink2);font-weight:700;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--tint);color:#0b0b0f;border-color:transparent}
 .cand{margin-top:12px}.cimg{display:block;position:relative;margin:-14px -16px 12px;aspect-ratio:16/9;border-radius:18px 18px 0 0;overflow:hidden;background:var(--cell2)}.cimg img{width:100%;height:100%;object-fit:cover;display:block}.cimg span{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff}.cand .board,.cand .alt{margin-top:8px}.cand .go,.cand .putin{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cand .cost{font-weight:750;margin-top:8px;font-size:15px}.grp{margin:22px 0 0;font-size:15px;color:var(--ink2);font-weight:750}
+.rows{padding:0;margin-top:8px;overflow:hidden}.crow+.crow{border-top:1px solid var(--line)}
+.ch{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 4px}
+.cn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;text-align:left;padding:6px 4px;min-height:48px;cursor:pointer;font:inherit}
+.no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cell2);color:var(--ink2);font-size:13px;display:grid;place-items:center}
+.ct{min-width:0;display:flex;flex-direction:column;gap:2px}.cnm{font-weight:750;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cnm .zh{font-weight:500;color:var(--ink3);font-size:13px}
+.cs{color:var(--ink2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapb{flex:none;min-height:38px;padding:0 12px}.crow.open{background:var(--cell2)}.crow.open .cs{display:none}
+.cd{padding:4px 16px 16px}.cd .cimg{margin:0 0 10px;border-radius:12px;max-height:180px}.grpn{margin:4px 0 0}
+.cand .cost,.cd .cost{font-weight:750;margin-top:8px;font-size:15px}.grp{margin:22px 0 0;font-size:15px;color:var(--ink2);font-weight:750}
 </style>
 </head>
 <body data-tab="1">
@@ -433,23 +441,25 @@ const C=[
 {k:'c_shaojiu',ty:'eat',ph:'https://supertaste-images.tvbs.com.tw/api/v1/legacy/img/program/upload/2023/01/06/20230106140059-7ef6415e.jpg?w=800&q=75',pc:'질그릇 사오주지',g:'eat',n:'샤오위얼 사오주지',zh:'小漁兒燒酒雞店',q:'小漁兒燒酒雞 台中市篤行路151號',d:'질그릇에 술로 끓인 닭백숙. 국물 리필. 쌀쌀한 밤에.',h:'17:00~새벽 1:00',tg:['맛집','밤'],near:['hotel','숙소 북서쪽, 우버 7분쯤'],how:'저녁이나 야식.',c:[100,150],t:'20:00'},
 {k:'c_duck',ty:'eat',ph:'https://supertaste-images.tvbs.com.tw/api/v1/legacy/img/program/upload/2024/03/08/20240308101020-bb828eb9.jpg?w=800&q=75',pc:'당귀 오리 국수',g:'eat',n:'펑자 훙사오 당궤이야',zh:'逢甲紅燒當歸鴨',q:'逢甲紅燒當歸鴨 台中市文華路5巷6號',d:'당귀 오리 국수(NT$80쯤).',h:'18:30~새벽 1:00',tg:['맛집','밤'],near:['fj','펑자야시장 안쪽 골목'],how:'야시장에서 걸어서.',c:null,t:'19:30'}];
 C.forEach(c=>{P[c.k]={n:c.n,zh:c.zh,q:c.q,d:c.d,tg:c.tg.slice(0,2)}});
-const CT={eat:'식당',cafe:'카페 · 디저트',place:'장소'};const CF=['전체','eat','cafe','place'];
-let cf='전체';
+const CT={eat:'식당',hot:'훠궈',chain:'프랜차이즈',tea:'버블티',cafe:'카페',sweet:'디저트',place:'장소'};const CF=['전체'].concat(Object.keys(CT));
+const SUB=c=>{const t=c.tg,ch=t.includes('학생 단골')||t.includes('프랜차이즈');if(c.ty==='place')return'place';if(ch)return c.ty==='cafe'&&!t.includes('카페')?'tea':'chain';if(t.includes('훠궈'))return'hot';if(c.ty==='eat')return'eat';return t.includes('카페')?'cafe':'sweet'};
+const NEARQ=c=>/^지점마다/.test(c.h||'')?c.zh.split(' ')[0]:c.q;
+const openK=new Set();
+let cf=LS.get('tc-cf','전체');if(cf!=='전체'&&!CT[cf])cf='전체';
 function renderCand(){
-$('cf').innerHTML=CF.map(x=>`<button class="chip" data-cf="${x}" aria-pressed="${x===cf}">${x==='전체'?'전체':CT[x]} <span class="mut">${x==='전체'?C.length:C.filter(c=>c.ty===x).length}</span></button>`).join('');
-const hit=c=>cf==='전체'||c.ty===cf;
+$('cf').innerHTML=CF.map(x=>`<button class="chip" data-cf="${x}" aria-pressed="${x===cf}">${x==='전체'?'전체':CT[x]} <span class="mut">${x==='전체'?C.length:C.filter(c=>SUB(c)===x).length}</span></button>`).join('');
 let h='';
-Object.keys(CT).forEach(ty=>{const xs=C.filter(c=>c.ty===ty&&hit(c)).sort((a,b)=>Object.keys(CG).indexOf(a.g)-Object.keys(CG).indexOf(b.g));if(!xs.length)return;h+=`<h2 class="grp">${CT[ty]}</h2>`;
-xs.forEach(c=>{const nk=c.near[0],np=place(nk),H=place('hotel'),dm=c.c?'driving':'walking';
-h+=`<div class="card cand">${c.ph?`<a class="cimg" href="${GM(c.q)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} 구글맵에서 보기"><img src="${FP(c.ph)}" alt="${esc(c.pc||c.n)}" loading="lazy" onerror="if(!FB(this))this.parentNode.remove()"><span>${esc(c.pc||'')}</span></a>`:''}<div class="pn">${esc(c.n)}<span class="zh">${esc(c.zh)}</span></div>
-<div class="tags"><span class="tag must">${esc(CG[c.g].split(' · ')[0])}</span>${c.tg.filter(x=>!['맛집','카페','구경'].includes(x)).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
-<p class="pd">${esc(c.d)}</p>
+Object.keys(CT).forEach(sb=>{if(cf!=='전체'&&cf!==sb)return;const xs=C.filter(c=>SUB(c)===sb).sort((a,b)=>Object.keys(CG).indexOf(a.g)-Object.keys(CG).indexOf(b.g));if(!xs.length)return;
+h+=`<h2 class="grp">${CT[sb]} <span class="mut">${xs.length}</span></h2>${sb==='chain'||sb==='tea'?'<p class="mut small grpn">지도를 누르면 구글맵이 지금 있는 곳에서 가까운 지점을 찾아요.</p>':''}<div class="card rows">`;
+xs.forEach((c,i)=>{const nk=c.near[0],np=place(nk),H=place('hotel'),dm=c.c?'driving':'walking',op=openK.has(c.k),chn=/^지점마다/.test(c.h||'');
+h+=`<div class="crow${op?' open':''}"><div class="ch"><button class="cn" data-open="${c.k}" aria-expanded="${op}"><b class="no">${i+1}</b><span class="ct"><span class="cnm">${esc(c.n)} <span class="zh">${esc(c.zh)}</span></span><span class="cs">${esc(c.d)}</span></span></button><a class="btn sm mapb" target="_blank" rel="noopener" href="${GM(NEARQ(c))}">${chn?'가까운 곳':'지도'}</a></div>
+${op?`<div class="cd">${c.ph?`<a class="cimg" href="${GM(c.q)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} 구글맵에서 보기"><img src="${FP(c.ph)}" alt="${esc(c.pc||c.n)}" loading="lazy" onerror="if(!FB(this))this.parentNode.remove()"><span>${esc(c.pc||'')}</span></a>`:''}<p class="pd">${esc(c.d)}</p><div class="tags"><span class="tag must">${esc(CG[c.g].split(' · ')[0])}</span>${c.tg.filter(x=>!['맛집','카페','구경'].includes(x)).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
 ${c.h?`<div class="alt">여는 시간 · ${esc(c.h)}</div>`:''}
 <div class="board">가까운 일정 · <b>${esc(np.n)}</b> · ${esc(c.near[1])}</div>
 <div class="alt">가는 법 · ${esc(c.how)}</div>
-<div class="cost">${c.c?`호텔에서 차로 NT$${c.c[0].toLocaleString()}~${c.c[1].toLocaleString()} <span class="mut small">약 ${won(c.c[0])}~${won(c.c[1])}원</span>`:'걸어서 무료'}</div>
+<div class="cost">${c.c?`호텔에서 차로 NT$${c.c[0].toLocaleString()}~${c.c[1].toLocaleString()} <span class="mut small">약 ${won(c.c[0])}~${won(c.c[1])}원</span>`:(chn?'가까운 지점까지 걸어서':'걸어서 무료')}</div>
 <div class="go"><a class="btn sm" target="_blank" rel="noopener" href="${GM(c.q)}">구글맵 장소</a><a class="btn sm" target="_blank" rel="noopener" href="${DIR(H.q,c.q,dm)}">호텔에서 ${c.c?'차로':'걷기'}</a><a class="btn sm" target="_blank" rel="noopener" href="${DIR(H.q,c.q,'transit')}">호텔에서 대중교통</a>${nk!=='hotel'?`<a class="btn sm" target="_blank" rel="noopener" href="${DIR(np.q,c.q,'walking')}">${esc(np.n)}에서 걷기</a><a class="btn sm" target="_blank" rel="noopener" href="${DIR(np.q,c.q,'driving')}">${esc(np.n)}에서 차로</a>`:''}</div>
-<div class="putin"><span class="mut small" style="align-self:center">일정에 넣기</span>${['1','2','3'].map(d=>`<button class="btn sm" data-put="${d}" data-k="${c.k}">${d}일차</button>`).join('')}</div></div>`})});
+<div class="putin"><span class="mut small" style="align-self:center">일정에 넣기</span>${['1','2','3'].map(d=>`<button class="btn sm" data-put="${d}" data-k="${c.k}">${d}일차</button>`).join('')}</div></div>`:''}</div>`});h+='</div>'});
 $('cl').innerHTML=h||'<p class="mut">해당하는 후보가 없어요.</p>';
 }
 
@@ -474,7 +484,8 @@ document.addEventListener('click',e=>{
 const t=e.target.closest('button');if(!t)return;
 if(t.dataset.t){tab=t.dataset.t;LS.set('tc-tab',tab);render();scrollTo(0,0);return}
 if(t.dataset.csv){csv(t.dataset.csv);return}
-if(t.dataset.cf){cf=t.dataset.cf;renderCand();return}
+if(t.dataset.cf){cf=t.dataset.cf;LS.set('tc-cf',cf);renderCand();return}
+if(t.dataset.open){const k=t.dataset.open;openK.has(k)?openK.delete(k):openK.add(k);renderCand();return}
 if(t.dataset.put){const d=t.dataset.put,c=C.find(x=>x.k===t.dataset.k);if(!plans[d])plans[d]=planOf(d);plans[d].push([c.t,c.k,'후보에서 넣음']);plans[d].sort((x,y)=>x[0].localeCompare(y[0]));save();t.textContent=d+'일차 '+c.t+' 넣음';t.disabled=true;return}
 if(t.dataset.rmPh){delete myph[t.dataset.rmPh];LS.set('tc-myph',myph);render();return}
 if(t.dataset.del!=null){mine().splice(+t.dataset.del,1);save();render()}
