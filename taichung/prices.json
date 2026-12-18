@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T16:28:04.577Z",
+ "updatedAt": "2026-12-18T20:45:00.714Z",
  "ttang": {
   "items": [],
   "asOf": "",
@@ -10,7 +10,7 @@
   "back": [],
   "rt": [],
   "status": "parse-empty",
-  "fetchedAt": "2026-12-18T16:28:04.577Z"
+  "fetchedAt": "2026-12-18T20:45:00.714Z"
  },
  "flights": {
   "status": "ok",
