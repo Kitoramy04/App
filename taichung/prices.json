@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T06:16:28.905Z",
+ "updatedAt": "2026-12-20T12:37:33.066Z",
  "ttang": {
   "items": [],
   "asOf": "",
@@ -10,11 +10,11 @@
   "back": [],
   "rt": [],
   "status": "parse-empty",
-  "fetchedAt": "2026-12-20T06:16:28.905Z"
+  "fetchedAt": "2026-12-20T12:37:33.066Z"
  },
  "flights": {
   "status": "ok",
-  "fetchedAt": "2026-12-20T01:09:12.332Z",
+  "fetchedAt": "2026-12-20T12:37:33.066Z",
   "byAirline": {
    "jin": {
     "price": 276034,
@@ -81,7 +81,7 @@
    "date": "12-24",
    "price": 61431,
    "status": "ok",
-   "fetchedAt": "2026-12-20T01:09:12.332Z"
+   "fetchedAt": "2026-12-20T12:37:33.066Z"
   },
   "hie": {
    "prov": [
@@ -103,7 +103,7 @@
    "date": "12-24",
    "price": 83541,
    "status": "ok",
-   "fetchedAt": "2026-12-20T01:09:12.332Z"
+   "fetchedAt": "2026-12-20T12:37:33.066Z"
   },
   "retro": {
    "prov": [
@@ -125,7 +125,7 @@
    "date": "12-24",
    "price": 43015,
    "status": "ok",
-   "fetchedAt": "2026-12-20T01:09:12.332Z"
+   "fetchedAt": "2026-12-20T12:37:33.066Z"
   },
   "dadun": {
    "prov": [
@@ -147,7 +147,7 @@
    "date": "12-24",
    "price": 57115,
    "status": "ok",
-   "fetchedAt": "2026-12-20T01:09:12.332Z"
+   "fetchedAt": "2026-12-20T12:37:33.066Z"
   },
   "windsor": {
    "prov": [
@@ -169,12 +169,12 @@
    "date": "12-24",
    "price": 143768,
    "status": "ok",
-   "fetchedAt": "2026-12-20T01:09:12.332Z"
+   "fetchedAt": "2026-12-20T12:37:33.066Z"
   }
  },
  "coupons": {
   "status": "ok",
-  "fetchedAt": "2026-12-20T01:09:12.332Z",
+  "fetchedAt": "2026-12-20T12:37:33.066Z",
   "present": {
    "agoda": [
     "EARLY12AGD2",
@@ -265,6 +265,12 @@
   },
   {
    "t": "2026-12-20T01:09:12.332Z",
+   "jin": 276034,
+   "trinity": 265209,
+   "ke": 512827
+  },
+  {
+   "t": "2026-12-20T12:37:33.066Z",
    "jin": 276034,
    "trinity": 265209,
    "ke": 512827
